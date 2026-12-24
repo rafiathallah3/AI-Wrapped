@@ -61,14 +61,14 @@ Requires Node.js 20 or newer. On Node 22.5+, OpenCode's SQLite database uses bui
 
 ## Example output
 
-These examples come from `@rafiathallah3`'s real 2026 Antigravity history (Oct–Dec 2026): 539.7M tokens, a 94% cache hit rate worth roughly $565 in saved input costs, 1,734 hours of typing equivalent, an 87/100 politeness score, 104 uses of `"thanks bro"`, and `"Yes please"` as the shortest prompt.
+Sample 2026 output across Claude Code, Codex CLI, and Antigravity: 248.6M tokens, an 88.4% cache hit rate worth roughly $412 in saved input costs, 796 hours of typing equivalent, a 79/100 politeness score, 68 uses of `"looks good"`, and `"fix it"` as the shortest prompt.
 
 ### Shareable bento cards
 
 The final slide lets you switch between three card themes, toggle NDA project codenames, and export a 2x PNG, a vector SVG, or a self-contained offline HTML file.
 
 <div align="center">
-  <img src="./assets/bento-kinetic-dark.svg" alt="Kinetic Dark bento card showing 539.7M tokens and 94% cache hit rate" width="96%" />
+  <img src="./assets/bento-kinetic-dark.svg" alt="Kinetic Dark bento card showing 248.6M tokens and 88.4% cache hit rate" width="96%" />
   <br />
   <sub>Kinetic Dark</sub>
 </div>
@@ -104,27 +104,27 @@ Before opening the browser, the CLI prints a compact recap with project bars, la
   Local-first Spotify Wrapped for your AI coding era · 100% private
 
 ╭──────────────────────────────────────────────────────────────────────────╮
-│  2026 WRAPPED  //  The Prompt-Cache Alchemist                            │
-│  94% cache hit rate — your context window owes you rent.                 │
+│  2026 WRAPPED  //  The Context Architect                                 │
+│  88% cache hit rate, keeping context reuse high all year.                │
 ├──────────────────────────────────────────────────────────────────────────┤
-│  Tokens: 539.7M  API Value: ~$155  Cache: 94% (~$565 saved)              │
-│  Sessions: 82 (+21 subagents)  Days: 22  Projects: 29  Saved: 1733.9h    │
+│  Tokens: 248.6M  API Value: ~$184  Cache: 88% (~$412 saved)              │
+│  Sessions: 312 (+48 subagents)  Days: 148  Projects: 19  Saved: 796.2h   │
 ├──────────────────────────────────────────────────────────────────────────┤
 │  TOP PROJECTS                                                            │
-│    rps-showdown           ████░░░░░░░░░░░░░░ 19.9% 90.4M                 │
-│    VoiceCover             ███░░░░░░░░░░░░░░░ 16.2% 73.8M                 │
-│    hypr                   ██░░░░░░░░░░░░░░░░ 11.6% 52.9M                 │
+│    pulse-api              ██████░░░░░░░░░░░░ 31.4% 78.1M                 │
+│    canvas-kit             ████░░░░░░░░░░░░░░ 22.8% 56.7M                 │
+│    dotfiles               ██░░░░░░░░░░░░░░░░ 11.5% 28.6M                 │
 │                                                                          │
 │  TOP LANGUAGES                                                           │
-│    TypeScript     █████░░░░░░░░░░░░░░░░░ 24.2%                           │
-│    Python         ████░░░░░░░░░░░░░░░░░░ 19.9%                           │
-│    GDScript       ████░░░░░░░░░░░░░░░░░░ 16.4%                           │
-│    Rust           ███░░░░░░░░░░░░░░░░░░░ 13.6%                           │
+│    TypeScript     █████████░░░░░░░░░░░░░ 41.6%                           │
+│    Python         █████░░░░░░░░░░░░░░░░░ 24.3%                           │
+│    Rust           ████░░░░░░░░░░░░░░░░░░ 18.2%                           │
+│    Go             ██░░░░░░░░░░░░░░░░░░░░  9.4%                           │
 ├──────────────────────────────────────────────────────────────────────────┤
-│  24H RHYTHM  ▄▄▁▁▁▁▁▁▁▂▂▄▅▆▅▆▆█▆▂▄▅▄▆  5 PM (Golden Hour Hacker)         │
-│  POLITENESS  ████████████░░ 87/100  · Socratic Pair-Programmer           │
+│  24H RHYTHM  ▅▃▁▁▁▁▁▁▁▂▃▄▅▅▄▅▆▆▅▄▅▆▇█  11 PM (Late-Night Debugger)       │
+│  POLITENESS  ███████████░░░ 79/100  · Terse & Pragmatic                  │
 ├──────────────────────────────────────────────────────────────────────────┤
-│  🔥 Your shortest prompt was literally "Yes please". Bold of you to tr…  │
+│  🔥 Your shortest prompt was literally "fix it". Bold of you to trust…   │
 ╰──────────────────────────────────────────────────────────────────────────╯
 ```
 
@@ -157,7 +157,7 @@ The browser UI starts in Kinetic Dark and switches to Warm Editorial Daylight wi
 | 09 Coding rhythm | Interactive 24-hour prompt chart, Mon–Sun weekend share, and longest daily streak |
 | 10 Session depth | Split between quick snipes, flow sessions, and deep marathons, plus subagents delegated |
 | 11 Tone and politeness | 0–100 politeness score, `"please"` and `"thanks"` counts, urgency spikes, and prompting style |
-| 12 Catchphrases and commands | Top repeated phrases (such as `"thanks bro"`), top slash commands (`/goal`, `/grill-me`, `/plan`), and English/Indonesian ratio |
+| 12 Catchphrases and commands | Top repeated phrases (such as `"looks good"`), top slash commands (`/plan`, `/review`, `/compact`), and language mix |
 | 13 Longest debugging spiral | Longest human-driven marathon session (zero-prompt subagents are excluded) |
 | 14 Prompt hall of fame | Shortest lazy prompt next to your longest spec, with a one-click blur toggle for screenshots |
 | 15 Archetype and roast | Developer archetype, superpower, toxic trait, three roast lines, and a next-year prediction |
@@ -229,4 +229,4 @@ npm run build && npm run typecheck && npm test
 
 ## License
 
-[MIT](./LICENSE) © 2026 [Rafi Athallah](https://github.com/rafiathallah3).
+[MIT](./LICENSE) © 2026 [Rafi Athallah](https://github.com/rafiathallah3). Original idea by my friend [@includeMeXD](https://github.com/includeMeXD).
