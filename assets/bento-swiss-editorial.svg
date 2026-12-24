@@ -43,6 +43,6 @@
 
   <circle cx="72" cy="596" r="5" fill="#FF3B1F" />
   <text x="86" y="601" fill="#141418" font-family="ui-monospace, Menlo, monospace" font-size="15" font-weight="700">Claude Code · Codex · Antigravity</text>
-  <text x="410" y="601" fill="#52524C" font-family="ui-monospace, Menlo, monospace" font-size="15">·  npx ai-wrapped</text>
+  <text x="410" y="601" fill="#52524C" font-family="ui-monospace, Menlo, monospace" font-size="15">·  npx ai-code-wrapped</text>
   <text x="1136" y="601" text-anchor="end" fill="#52524C" font-family="ui-monospace, Menlo, monospace" font-size="15">312 sessions + 48 subagents · 1,420 prompts</text>
 </svg>

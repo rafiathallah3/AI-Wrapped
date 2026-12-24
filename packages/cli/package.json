@@ -1,16 +1,16 @@
 {
-  "name": "ai-wrapped",
+  "name": "ai-code-wrapped",
   "version": "0.1.0",
   "description": "Spotify Wrapped for your AI coding era — local-first, privacy-safe replay across Antigravity, Claude Code, Codex CLI, Gemini CLI, and OpenCode",
   "license": "MIT",
   "author": "Rafi Athallah <https://github.com/rafiathallah3>",
-  "homepage": "https://github.com/rafiathallah3/ai-wrapped#readme",
+  "homepage": "https://github.com/rafiathallah3/AI-Wrapped#readme",
   "repository": {
     "type": "git",
-    "url": "https://github.com/rafiathallah3/ai-wrapped.git"
+    "url": "https://github.com/rafiathallah3/AI-Wrapped.git"
   },
   "bugs": {
-    "url": "https://github.com/rafiathallah3/ai-wrapped/issues"
+    "url": "https://github.com/rafiathallah3/AI-Wrapped/issues"
   },
   "keywords": [
     "ai-wrapped",
@@ -26,19 +26,21 @@
   ],
   "type": "module",
   "bin": {
-    "ai-wrapped": "./dist/index.js"
+    "ai-code-wrapped": "./dist/index.js"
   },
   "files": [
-    "dist"
+    "dist",
+    "README.md",
+    "LICENSE"
   ],
   "scripts": {
-    "build": "tsc -p tsconfig.json && node scripts/copy-web.mjs",
+    "build": "node scripts/bundle.mjs && node scripts/copy-web.mjs",
     "typecheck": "tsc -p tsconfig.json --noEmit"
   },
   "dependencies": {
-    "@ai-wrapped/core": "*",
     "@clack/prompts": "^0.10.0",
     "commander": "^13.1.0",
-    "picocolors": "^1.1.1"
+    "picocolors": "^1.1.1",
+    "sql.js": "^1.13.0"
   }
 }

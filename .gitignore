@@ -9,3 +9,5 @@ ai-wrapped-*.html
 ai-wrapped-*.json
 ai-wrapped-*.png
 ai-wrapped-*.svg
+packages/cli/README.md
+packages/cli/LICENSE

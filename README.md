@@ -36,17 +36,17 @@ Most developers switch between two or three AI coding tools over a year, and nob
 
 ## Install
 
-Run with `npx` once published to npm:
+Run with `npx`:
 
 ```bash
-npx ai-wrapped
+npx ai-code-wrapped
 ```
 
 Or clone and run from source:
 
 ```bash
-git clone https://github.com/rafiathallah3/ai-wrapped.git
-cd ai-wrapped
+git clone https://github.com/rafiathallah3/AI-Wrapped.git
+cd AI-Wrapped
 npm install
 npm run build
 
@@ -173,7 +173,7 @@ The browser UI starts in Kinetic Dark and switches to Warm Editorial Daylight wi
 ## CLI options
 
 ```bash
-ai-wrapped [options]
+ai-code-wrapped [options]
 
   --year <YYYY>            Focus on a calendar year (e.g. 2026)
   --last <duration>        Focus on a recent window (e.g. 30d, 12w, 3m)

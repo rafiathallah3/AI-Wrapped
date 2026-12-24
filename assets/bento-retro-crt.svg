@@ -43,6 +43,6 @@
   <text x="816" y="470" fill="#FBBF24" font-family="ui-monospace, Menlo, monospace" font-size="24" font-weight="900">Late-Night Debugger</text>
   <text x="816" y="508" fill="#34D399" font-family="ui-monospace, Menlo, monospace" font-size="13">peak: 11 PM · weekend: 24.8%</text>
 
-  <text x="64" y="601" fill="#34D399" font-family="ui-monospace, Menlo, monospace" font-size="15">$ npx ai-wrapped --local --zero-uploads</text>
+  <text x="64" y="601" fill="#34D399" font-family="ui-monospace, Menlo, monospace" font-size="15">$ npx ai-code-wrapped --local --zero-uploads</text>
   <text x="1136" y="601" text-anchor="end" fill="#10B981" font-family="ui-monospace, Menlo, monospace" font-size="15">312 sessions + 48 subagents [OK]</text>
 </svg>

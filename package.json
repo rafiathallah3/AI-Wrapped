@@ -5,7 +5,7 @@
   "author": "Rafi Athallah <https://github.com/rafiathallah3>",
   "repository": {
     "type": "git",
-    "url": "https://github.com/rafiathallah3/ai-wrapped.git"
+    "url": "https://github.com/rafiathallah3/AI-Wrapped.git"
   },
   "type": "module",
   "workspaces": [
@@ -17,8 +17,8 @@
     "node": ">=20.0.0"
   },
   "scripts": {
-    "build": "npm run build -w @ai-wrapped/core && npm run build -w @ai-wrapped/web && npm run build -w ai-wrapped",
-    "typecheck": "npm run typecheck -w @ai-wrapped/core && npm run typecheck -w @ai-wrapped/web && npm run typecheck -w ai-wrapped",
+    "build": "npm run build -w @ai-wrapped/core && npm run build -w @ai-wrapped/web && npm run build -w ai-code-wrapped",
+    "typecheck": "npm run typecheck -w @ai-wrapped/core && npm run typecheck -w @ai-wrapped/web && npm run typecheck -w ai-code-wrapped",
     "test": "vitest run",
     "dev:web": "npm run dev -w @ai-wrapped/web",
     "demo": "node packages/cli/dist/index.js --demo"
