@@ -106,4 +106,55 @@ describe('Wrapped Analytics Engine (v2)', () => {
     expect(digest.samplePrompts.length).toBeLessThanOrEqual(12);
     expect(digest.byteSize).toBeLessThan(10_000);
   });
+
+  it('detects multiple human languages and multilingual politeness cues accurately', () => {
+    const prompts = [
+      'Please refactor the auth middleware',
+      'Muchas gracias, por favor arregla este archivo',
+      'Merci beaucoup, pourrais-tu corriger ce bug?',
+      'Danke, kannst du bitte den Fehler beheben?',
+      'テストを修正してください、ありがとうございます',
+      '버그를 수정해 주세요 감사합니다',
+    ];
+    const sessions: NormalizedSession[] = [
+      {
+        id: 'polyglot-1',
+        source: 'claude-code',
+        projectName: 'global-app',
+        projectPathHash: 'global1',
+        startedAt: '2026-12-12T10:00:00Z',
+        endedAt: '2026-12-12T10:30:00Z',
+        models: ['claude-sonnet-4-6'],
+        turns: prompts.flatMap((text, idx) => [
+          {
+            id: `u-${idx}`,
+            timestamp: new Date(Date.parse('2026-12-12T10:00:00Z') + idx * 120_000).toISOString(),
+            role: 'user' as const,
+            text,
+            toolCalls: [],
+            codeLanguages: [],
+          },
+          {
+            id: `a-${idx}`,
+            timestamp: new Date(Date.parse('2026-12-12T10:01:00Z') + idx * 120_000).toISOString(),
+            role: 'assistant' as const,
+            text: 'Done',
+            model: 'claude-sonnet-4-6',
+            tokens: { input: 500, output: 100, cacheRead: 1000, cacheWrite: 0 },
+            toolCalls: [],
+            codeLanguages: [],
+          },
+        ]),
+      },
+    ];
+
+    const report = buildWrappedReport({ sessions, adapters: [], warnings: [], now: new Date('2026-12-25T00:00:00Z') });
+    const p = report.periods['2026']!;
+    const codes = p.tone.languageMix.languages.map((l) => l.code);
+    expect(p.tone.languageMix.label).toBe('Polyglot Prompter');
+    expect(codes).toContain('en');
+    expect(codes).toContain('es');
+    expect(p.tone.pleaseCount).toBeGreaterThanOrEqual(5);
+    expect(p.tone.thanksCount).toBeGreaterThanOrEqual(4);
+  });
 });

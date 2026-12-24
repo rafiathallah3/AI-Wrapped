@@ -110,15 +110,20 @@ export function Slide04HeatmapCalendar({ period, mode, reducedMotion }: SlidePro
 
         <div className="grid grid-flow-col grid-rows-7 gap-1.5 sm:gap-2">
           {cells.map((c, idx) => (
-            <motion.div
+            <motion.button
               key={c.date}
+              type="button"
+              aria-label={`${c.date}: ${formatCompactNumber(c.tokens)} tokens, ${c.prompts} prompts`}
               initial={reducedMotion ? undefined : { scale: 0.5, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
               transition={{ delay: Math.min(0.45, idx * 0.0035), duration: 0.2 }}
               onMouseEnter={() => setHoveredIdx(idx)}
               onMouseLeave={() => setHoveredIdx(null)}
+              onFocus={() => setHoveredIdx(idx)}
+              onBlur={() => setHoveredIdx(null)}
+              onClick={() => setHoveredIdx(hoveredIdx === idx ? null : idx)}
               style={{ backgroundColor: getCellColor(c.tokens) }}
-              className={`aspect-square w-full cursor-pointer rounded-[4px] transition-transform ${
+              className={`aspect-square w-full cursor-pointer rounded-[4px] border-0 p-0 transition-transform ${
                 hoveredIdx === idx ? 'scale-125 ring-2 ring-amber-400' : ''
               }`}
             />
@@ -269,34 +274,56 @@ export function Slide12CatchphrasesMix({ period, mode, reducedMotion }: SlidePro
         {languageMix.label}
       </h2>
 
-      {/* Bilingual Bar */}
-      <div className="aw-card mt-5 w-full max-w-2xl rounded-2xl p-5 text-left">
-        <div className="mb-2 flex items-center justify-between text-xs font-bold">
-          <span className="aw-text flex items-center gap-1.5">
-            <Languages className="h-4 w-4 text-sky-400" />
-            English ({languageMix.englishPercent}%)
-          </span>
-          <span className={isLight ? 'text-fuchsia-700' : 'text-fuchsia-300'}>
-            Indonesian / Indoglish ({languageMix.indonesianPercent}%)
-          </span>
-        </div>
-        <div className="aw-track flex h-3 w-full overflow-hidden rounded-full">
-          <motion.div
-            initial={{ width: 0 }}
-            animate={{ width: `${Math.max(4, languageMix.englishPercent)}%` }}
-            transition={{ duration: reducedMotion ? 0.1 : 0.7 }}
-            className="h-full bg-gradient-to-r from-sky-500 to-indigo-500"
-          />
-          {languageMix.indonesianPercent > 0 && (
-            <motion.div
-              initial={{ width: 0 }}
-              animate={{ width: `${Math.max(4, languageMix.indonesianPercent)}%` }}
-              transition={{ duration: reducedMotion ? 0.1 : 0.7 }}
-              className="h-full bg-gradient-to-r from-fuchsia-500 to-rose-500"
-            />
-          )}
-        </div>
-      </div>
+      {/* Multi-Language Stacked Bar */}
+      {(() => {
+        const segGradients = [
+          'from-sky-500 to-indigo-500',
+          'from-fuchsia-500 to-rose-500',
+          'from-emerald-500 to-teal-500',
+          'from-amber-500 to-orange-500',
+          'from-violet-500 to-purple-500',
+        ];
+        const dotColors = [
+          'bg-sky-400',
+          'bg-fuchsia-400',
+          'bg-emerald-400',
+          'bg-amber-400',
+          'bg-violet-400',
+        ];
+        const langs =
+          languageMix.languages && languageMix.languages.length > 0
+            ? languageMix.languages
+            : [
+                { code: 'en', name: 'English', percent: languageMix.englishPercent },
+                ...(languageMix.indonesianPercent > 0
+                  ? [{ code: 'id', name: 'Indonesian', percent: languageMix.indonesianPercent }]
+                  : []),
+              ];
+        return (
+          <div className="aw-card mt-5 w-full max-w-2xl rounded-2xl p-5 text-left">
+            <div className="mb-2.5 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs font-bold">
+              <Languages className={`h-4 w-4 ${isLight ? 'text-sky-700' : 'text-sky-300'}`} />
+              {langs.map((lang, idx) => (
+                <span key={lang.code} className="aw-text flex items-center gap-1.5">
+                  <span className={`inline-block h-2 w-2 rounded-full ${dotColors[idx % dotColors.length]}`} />
+                  {lang.name} ({lang.percent}%)
+                </span>
+              ))}
+            </div>
+            <div className="aw-track flex h-3 w-full overflow-hidden rounded-full">
+              {langs.map((lang, idx) => (
+                <motion.div
+                  key={lang.code}
+                  initial={{ width: 0 }}
+                  animate={{ width: `${Math.max(4, lang.percent)}%` }}
+                  transition={{ duration: reducedMotion ? 0.1 : 0.7 }}
+                  className={`h-full bg-gradient-to-r ${segGradients[idx % segGradients.length]}`}
+                />
+              ))}
+            </div>
+          </div>
+        );
+      })()}
 
       {/* Catchphrases + Slash Commands Split */}
       <div className="mt-4 grid w-full max-w-2xl grid-cols-1 gap-4 text-left sm:grid-cols-2">

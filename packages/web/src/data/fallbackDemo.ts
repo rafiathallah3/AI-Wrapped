@@ -169,9 +169,14 @@ export const FALLBACK_DEMO_REPORT: WrappedReport = {
           { command: '/goal', count: 9 },
         ],
         languageMix: {
-          englishPercent: 84.5,
-          indonesianPercent: 15.5,
-          label: 'Bilingual Indoglish Switcher',
+          englishPercent: 78.5,
+          indonesianPercent: 0,
+          languages: [
+            { code: 'en', name: 'English', percent: 78.5 },
+            { code: 'es', name: 'Spanish', percent: 14.0 },
+            { code: 'ja', name: 'Japanese', percent: 7.5 },
+          ],
+          label: 'Bilingual English + Spanish Switcher',
         },
       },
       longestSpiral: {

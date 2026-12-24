@@ -1,4 +1,10 @@
-import type { AgentSource, LanguageMixStats, PromptHallEntry, ToneAnalysis } from '../schema.js';
+import type {
+  AgentSource,
+  LanguageMixEntry,
+  LanguageMixStats,
+  PromptHallEntry,
+  ToneAnalysis,
+} from '../schema.js';
 import { redactText } from '../privacy/redactor.js';
 
 export interface UserPromptSample {
@@ -9,15 +15,127 @@ export interface UserPromptSample {
   source: AgentSource;
 }
 
-// Bilingual English + Indonesian/Indoglish tone lexicons
-const PLEASE_REGEX = /\b(please|pls|plz|kindly|could you|would you|can you|tolong|bantu|mohon|dong)\b/gi;
-const THANKS_REGEX = /\b(thanks|thank you|thx|ty|appreciate it|awesome|great job|nice!|makasih|terima kasih|mantap|keren)\b/gi;
-const SORRY_REGEX = /\b(sorry|my bad|apologies|oops|maaf|sori)\b/gi;
+// Multilingual tone & politeness lexicons (English, Indonesian, Spanish, French, German, Portuguese, Italian, Dutch, Turkish, Vietnamese, CJK, Korean, Russian)
+const PLEASE_REGEX =
+  /(\b(please|pls|plz|kindly|could you|would you|can you|tolong|bantu|mohon|dong|por favor|podr[ií]as|s'il vous pla[iî]t|s'il te pla[iî]t|svp|pourrais-tu|bitte|k[oö]nntest du|poderia|per favore|potresti|alsjeblieft|alstublieft|l[uü]tfen|l[aà]m [oơ]n)\b|お願いします|お願い|ください|부탁|주세요|麻烦|帮忙|请|пожалуйста)/gi;
+const THANKS_REGEX =
+  /(\b(thanks|thank you|thx|ty|appreciate it|awesome|great job|nice!|makasih|terima kasih|mantap|keren|gracias|muchas gracias|genial|merci|parfait|danke|vielen dank|obrigado|obrigada|valeu|grazie|bedankt|dank je|dzi[eę]ki|dzi[eę]kuj[eę]|te[sş]ekk[uü]r|c[aả]m [oơ]n)\b|ありがとう|助かり|감사|고마워|谢谢|感谢|спасибо)/gi;
+const SORRY_REGEX =
+  /(\b(sorry|my bad|apologies|oops|maaf|sori|perd[oó]n|lo siento|disculpa|d[eé]sol[eé]|pardon|entschuldigung|tut mir leid|desculpa|desculpe|scusa)\b|すみません|ごめん|죄송|미안|抱歉|不好意思|извини|прости)/gi;
 const FRUSTRATION_REGEX =
-  /(\?{2,}|!{2,}|\b(still broken|doesn'?t work|not working|why is this|wtf|broken again|error again|failed again|gak jalan|masih error|kenapa masih|kok masih)\b)/gi;
+  /(\?{2,}|!{2,}|\b(still broken|doesn'?t work|not working|why is this|wtf|broken again|error again|failed again|gak jalan|masih error|kenapa masih|kok masih|no funciona|sigue fallando|ne marche pas|funktioniert nicht|n[aã]o funciona)\b|動かない|안 돼|还是报错|не работает)/gi;
 
-const INDONESIAN_CUE_REGEX =
-  /\b(tolong|bantu|makasih|terima kasih|mantap|keren|kenapa|gimana|bagaimana|bisa|tidak|gak|nggak|ga|yang|untuk|dengan|dong|sih|nih|kalau|kalo|udah|sudah|belum|masih|jangan|biar|pake|pakai|coba|cek|ubah|tambah|hapus|lanjut|bikin|buat)\b/gi;
+interface LatinLangRule {
+  code: string;
+  name: string;
+  cues: RegExp;
+  strong: RegExp;
+}
+
+const LATIN_LANG_RULES: LatinLangRule[] = [
+  {
+    code: 'id',
+    name: 'Indonesian',
+    cues: /\b(tolong|bantu|makasih|terima kasih|mantap|keren|kenapa|gimana|bagaimana|bisa|tidak|gak|nggak|ga|yang|untuk|dengan|dong|sih|nih|kalau|kalo|udah|sudah|belum|masih|jangan|biar|pake|pakai|coba|cek|ubah|tambah|hapus|lanjut|bikin|buat)\b/gi,
+    strong: /\b(tolong|makasih|terima kasih|mantap|kenapa|gimana|gak jalan|masih error)\b/i,
+  },
+  {
+    code: 'es',
+    name: 'Spanish',
+    cues: /\b(hola|gracias|por favor|puedes|podr[ií]as|necesito|quiero|como|c[oó]mo|porque|por qu[eé]|archivo|c[oó]digo|arregla|cambia|agrega|elimina|funciona|tambien|tambi[eé]n|pero|para|con|una|este|esta|esto|aqu[ií])\b/gi,
+    strong: /\b(gracias|por favor|podr[ií]as|c[oó]mo|tambi[eé]n|no funciona)\b/i,
+  },
+  {
+    code: 'fr',
+    name: 'French',
+    cues: /\b(bonjour|merci|s'il vous pla[iî]t|s'il te pla[iî]t|peux-tu|pourrais-tu|besoin|comment|pourquoi|fichier|corrige|ajoute|supprime|fonctionne|avec|dans|pour|cette|mais|aussi|voil[aà]|parfait)\b/gi,
+    strong: /\b(bonjour|merci|pourrais-tu|peux-tu|voil[aà]|ne marche pas)\b/i,
+  },
+  {
+    code: 'de',
+    name: 'German',
+    cues: /\b(hallo|danke|bitte|kannst du|k[oö]nntest du|warum|wie|datei|fehler|beheben|[aä]ndern|hinzuf[uü]gen|l[oö]schen|funktioniert|nicht|mit|f[uü]r|und|aber|auch|hier|bitte)\b/gi,
+    strong: /\b(danke|vielen dank|k[oö]nntest du|funktioniert nicht|hinzuf[uü]gen)\b/i,
+  },
+  {
+    code: 'pt',
+    name: 'Portuguese',
+    cues: /\b(ol[aá]|obrigado|obrigada|valeu|pode|poderia|preciso|quero|como|porque|arquivo|c[oó]digo|corrija|adicione|remova|funciona|n[aã]o|tamb[eé]m|com|para|uma|isso|aqui)\b/gi,
+    strong: /\b(obrigado|obrigada|valeu|n[aã]o funciona|tamb[eé]m)\b/i,
+  },
+  {
+    code: 'nl',
+    name: 'Dutch',
+    cues: /\b(hallo|bedankt|dank je|alsjeblieft|kun je|waarom|hoe|bestand|fout|aanpassen|toevoegen|verwijderen|werkt|niet|met|voor|maar|ook|hier)\b/gi,
+    strong: /\b(bedankt|alsjeblieft|alstublieft|dank je)\b/i,
+  },
+  {
+    code: 'it',
+    name: 'Italian',
+    cues: /\b(ciao|grazie|per favore|puoi|potresti|come|perch[eé]|file|errore|aggiungi|rimuovi|funziona|non|con|per|questo|questa|anche|qui)\b/gi,
+    strong: /\b(grazie|per favore|potresti|perch[eé])\b/i,
+  },
+  {
+    code: 'pl',
+    name: 'Polish',
+    cues: /\b(cze[sś][cć]|dzi[eę]ki|dzi[eę]kuj[eę]|prosz[eę]|mo[zż]esz|dlaczego|jak|plik|b[lł][aą]d|napraw|dodaj|usu[nń]|dzia[lł]a|nie|ale|te[zż]|tutaj)\b/gi,
+    strong: /\b(dzi[eę]ki|dzi[eę]kuj[eę]|prosz[eę]|mo[zż]esz)\b/i,
+  },
+  {
+    code: 'tr',
+    name: 'Turkish',
+    cues: /\b(merhaba|te[sş]ekk[uü]r|sa[gğ]ol|l[uü]tfen|nas[iı]l|neden|dosya|hata|d[uü]zelt|ekle|sil|[cç]al[iı][sş]m[iı]yor|i[cç]in|ve|ama|burada)\b/gi,
+    strong: /\b(merhaba|te[sş]ekk[uü]r|l[uü]tfen|[cç]al[iı][sş]m[iı]yor)\b/i,
+  },
+  {
+    code: 'vi',
+    name: 'Vietnamese',
+    cues: /\b(xin ch[aà]o|c[aả]m [oơ]n|gi[uú]p m[iì]nh|l[aà]m [oơ]n|t[aạ]i sao|nh[uư] th[eế] n[aà]o|s[uử]a l[oỗ]i|th[eê]m|x[oó]a|kh[oô]ng ch[aạ]y|cho m[iì]nh|v[oớ]i)\b/gi,
+    strong: /\b(c[aả]m [oơ]n|gi[uú]p m[iì]nh|s[uử]a l[oỗ]i|kh[oô]ng ch[aạ]y)\b/i,
+  },
+];
+
+// Detect dominant natural language of a prompt without external deps 25/12/2026 00:47
+function detectPromptLanguage(clean: string): { code: string; name: string } {
+  // 1. Non-Latin scripts (require >=2 script chars to avoid stray symbols)
+  if ((clean.match(/[\u3040-\u309F\u30A0-\u30FF]/g)?.length ?? 0) >= 2) {
+    return { code: 'ja', name: 'Japanese' };
+  }
+  if ((clean.match(/[\uAC00-\uD7AF\u1100-\u11FF]/g)?.length ?? 0) >= 2) {
+    return { code: 'ko', name: 'Korean' };
+  }
+  if ((clean.match(/[\u4E00-\u9FFF]/g)?.length ?? 0) >= 2) {
+    return { code: 'zh', name: 'Chinese' };
+  }
+  if ((clean.match(/[\u0400-\u04FF]/g)?.length ?? 0) >= 2) {
+    return { code: 'ru', name: 'Russian' };
+  }
+  if ((clean.match(/[\u0600-\u06FF]/g)?.length ?? 0) >= 2) {
+    return { code: 'ar', name: 'Arabic' };
+  }
+  if ((clean.match(/[\u0900-\u097F]/g)?.length ?? 0) >= 2) {
+    return { code: 'hi', name: 'Hindi' };
+  }
+  if ((clean.match(/[\u0E00-\u0E7F]/g)?.length ?? 0) >= 2) {
+    return { code: 'th', name: 'Thai' };
+  }
+
+  // 2. Curated Latin-script lexicons (pick highest-scoring match above threshold)
+  let best: { code: string; name: string; score: number } | null = null;
+  for (const rule of LATIN_LANG_RULES) {
+    const hits = clean.match(rule.cues)?.length ?? 0;
+    const hasStrong = rule.strong.test(clean);
+    if (hits >= 2 || hasStrong) {
+      const score = hits + (hasStrong ? 1.5 : 0);
+      if (!best || score > best.score) {
+        best = { code: rule.code, name: rule.name, score };
+      }
+    }
+  }
+  if (best) return { code: best.code, name: best.name };
+
+  return { code: 'en', name: 'English' };
+}
 
 const STOP_WORDS = new Set([
   'the', 'and', 'for', 'that', 'this', 'with', 'from', 'have', 'your', 'about', 'into', 'just',
@@ -90,7 +208,12 @@ export function analyzeToneAndHallOfFame(prompts: UserPromptSample[]): {
         topKeywords: [],
         topCatchphrases: [],
         topSlashCommands: [],
-        languageMix: { englishPercent: 100, indonesianPercent: 0, label: 'English-First Builder' },
+        languageMix: {
+          englishPercent: 100,
+          indonesianPercent: 0,
+          languages: [{ code: 'en', name: 'English', percent: 100 }],
+          label: 'English-First Builder',
+        },
       },
       hallOfFame: { shortestLazy: null, longestSpec: null },
     };
@@ -103,7 +226,7 @@ export function analyzeToneAndHallOfFame(prompts: UserPromptSample[]): {
   let urgencySpikes = 0;
   let questionPrompts = 0;
   let debugPrompts = 0;
-  let indonesianPrompts = 0;
+  const languageCounts = new Map<string, { name: string; count: number }>();
   const wordCounts: number[] = [];
   const keywordCounts = new Map<string, number>();
   const slashCounts = new Map<string, number>();
@@ -148,11 +271,13 @@ export function analyzeToneAndHallOfFame(prompts: UserPromptSample[]): {
       debugPrompts += 1;
     }
 
-    // Bilingual cue check (requires >=2 Indonesian cues or explicit unmistakable cue)
-    const idHits = clean.match(INDONESIAN_CUE_REGEX)?.length ?? 0;
-    if (idHits >= 2 || /\b(tolong|makasih|terima kasih|mantap|kenapa|gimana|gak jalan|masih error)\b/i.test(clean)) {
-      indonesianPrompts += 1;
-    }
+    // Multilingual prompt detection
+    const detectedLang = detectPromptLanguage(clean);
+    const prevLang = languageCounts.get(detectedLang.code);
+    languageCounts.set(detectedLang.code, {
+      name: detectedLang.name,
+      count: (prevLang?.count ?? 0) + 1,
+    });
 
     // Keywords (stripped of slash commands & redacted placeholders)
     const tokens = clean.toLowerCase().match(/[a-z][a-z0-9_-]{3,20}/g) ?? [];
@@ -257,16 +382,49 @@ export function analyzeToneAndHallOfFame(prompts: UserPromptSample[]): {
     .slice(0, 6)
     .map(([command, count]) => ({ command, count }));
 
-  const indonesianPercent = Math.round((indonesianPrompts / n) * 1000) / 10;
-  const englishPercent = Math.max(0, Math.round((100 - indonesianPercent) * 10) / 10);
-  let langLabel = 'English-First Builder';
-  if (indonesianPercent >= 60) langLabel = 'Bahasa Indonesia Native';
-  else if (indonesianPercent >= 12) langLabel = 'Bilingual Indoglish Switcher';
-  else if (indonesianPercent >= 3) langLabel = 'English + Occasional Indoglish';
+  const sortedLangs = [...languageCounts.entries()]
+    .map(([code, info]) => ({
+      code,
+      name: info.name,
+      percent: Math.round((info.count / n) * 1000) / 10,
+    }))
+    .sort((a, b) => b.percent - a.percent);
+
+  const languages: LanguageMixEntry[] =
+    sortedLangs.length <= 5
+      ? sortedLangs
+      : [
+          ...sortedLangs.slice(0, 4),
+          {
+            code: 'other',
+            name: 'Other',
+            percent:
+              Math.round(
+                sortedLangs.slice(4).reduce((sum, item) => sum + item.percent, 0) * 10,
+              ) / 10,
+          },
+        ];
+
+  const englishPercent = sortedLangs.find((l) => l.code === 'en')?.percent ?? 0;
+  const indonesianPercent = sortedLangs.find((l) => l.code === 'id')?.percent ?? 0;
+
+  const primary = languages[0] ?? { code: 'en', name: 'English', percent: 100 };
+  const secondary = languages[1];
+  const significantCount = languages.filter((l) => l.percent >= 8 && l.code !== 'other').length;
+
+  let langLabel = `${primary.name}-First Builder`;
+  if (significantCount >= 3) {
+    langLabel = 'Polyglot Prompter';
+  } else if (secondary && secondary.percent >= 12) {
+    langLabel = `Bilingual ${primary.name} + ${secondary.name} Switcher`;
+  } else if (secondary && secondary.percent >= 3) {
+    langLabel = `${primary.name} + Occasional ${secondary.name}`;
+  }
 
   const languageMix: LanguageMixStats = {
     englishPercent,
     indonesianPercent,
+    languages: languages.length > 0 ? languages : [{ code: 'en', name: 'English', percent: 100 }],
     label: langLabel,
   };
 

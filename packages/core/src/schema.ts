@@ -173,9 +173,16 @@ export interface SessionDepthStats {
   focusSubtitle: string;
 }
 
+export interface LanguageMixEntry {
+  code: string;
+  name: string;
+  percent: number;
+}
+
 export interface LanguageMixStats {
   englishPercent: number;
   indonesianPercent: number;
+  languages: LanguageMixEntry[];
   label: string;
 }
 
