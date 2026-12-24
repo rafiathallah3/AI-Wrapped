@@ -161,11 +161,16 @@ export function Slide09CodingRhythm({ period, mode, reducedMotion }: SlideProps)
               const isLate = h >= 0 && h <= 4;
               const isHot = hoveredHour === h;
               return (
-                <div
+                <button
                   key={h}
+                  type="button"
+                  aria-label={`Hour ${h}:00 — ${count} prompts`}
                   onMouseEnter={() => setHoveredHour(h)}
                   onMouseLeave={() => setHoveredHour(null)}
-                  className="flex h-full flex-1 cursor-pointer flex-col items-center justify-end"
+                  onFocus={() => setHoveredHour(h)}
+                  onBlur={() => setHoveredHour(null)}
+                  onClick={() => setHoveredHour(hoveredHour === h ? null : h)}
+                  className="flex h-full flex-1 cursor-pointer flex-col items-center justify-end border-0 bg-transparent p-0"
                 >
                   <motion.div
                     initial={{ height: 0 }}
@@ -183,7 +188,7 @@ export function Slide09CodingRhythm({ period, mode, reducedMotion }: SlideProps)
                             : 'bg-white/25'
                     }`}
                   />
-                </div>
+                </button>
               );
             })}
           </div>
@@ -216,11 +221,16 @@ export function Slide09CodingRhythm({ period, mode, reducedMotion }: SlideProps)
               const isWeekend = wd.short === 'Sat' || wd.short === 'Sun';
               const isHot = hoveredDay === idx;
               return (
-                <div
+                <button
                   key={wd.short}
+                  type="button"
+                  aria-label={`${wd.short}: ${wd.prompts} prompts`}
                   onMouseEnter={() => setHoveredDay(idx)}
                   onMouseLeave={() => setHoveredDay(null)}
-                  className="flex h-full flex-1 cursor-pointer flex-col items-center justify-end gap-1"
+                  onFocus={() => setHoveredDay(idx)}
+                  onBlur={() => setHoveredDay(null)}
+                  onClick={() => setHoveredDay(hoveredDay === idx ? null : idx)}
+                  className="flex h-full flex-1 cursor-pointer flex-col items-center justify-end gap-1 border-0 bg-transparent p-0"
                 >
                   <motion.div
                     initial={{ height: 0 }}
@@ -239,7 +249,7 @@ export function Slide09CodingRhythm({ period, mode, reducedMotion }: SlideProps)
                   <span className={`font-mono-tabular text-[10px] font-bold ${isHot ? 'aw-text' : 'aw-text-muted'}`}>
                     {wd.short[0]}
                   </span>
-                </div>
+                </button>
               );
             })}
           </div>

@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react';
+import { createPortal } from 'react-dom';
 
 interface ConfettiBurstProps {
   disabled?: boolean;
@@ -80,6 +81,10 @@ export function ConfettiBurst({ disabled }: ConfettiBurstProps) {
     return () => cancelAnimationFrame(rafId);
   }, [disabled]);
 
-  if (disabled) return null;
-  return <canvas ref={canvasRef} className="pointer-events-none fixed inset-0 z-40" />;
+  if (disabled || typeof document === 'undefined') return null;
+  // Portal to document.body so SlideShell's Framer Motion transform doesn't hijack position:fixed 25/12/2026 01:04
+  return createPortal(
+    <canvas ref={canvasRef} className="pointer-events-none fixed inset-0 z-50" />,
+    document.body,
+  );
 }

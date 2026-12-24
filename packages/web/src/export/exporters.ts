@@ -31,15 +31,52 @@ function truncate(str: string, max: number): string {
   return str.length > max ? `${str.slice(0, max - 1)}…` : str;
 }
 
-export async function exportCardAsPng(node: HTMLElement, periodId: string, theme: ShareCardTheme): Promise<void> {
+export async function renderCardToPngBlob(
+  node: HTMLElement,
+  theme: ShareCardTheme,
+): Promise<Blob> {
   const dataUrl = await toPng(node, {
     cacheBust: true,
     pixelRatio: 2,
     backgroundColor: theme === 'editorial' ? '#F5F1E8' : theme === 'crt' ? '#040B07' : '#090B14',
   });
   const res = await fetch(dataUrl);
-  const blob = await res.blob();
+  return res.blob();
+}
+
+export async function exportCardAsPng(
+  node: HTMLElement,
+  periodId: string,
+  theme: ShareCardTheme,
+): Promise<void> {
+  const blob = await renderCardToPngBlob(node, theme);
   triggerDownload(blob, `ai-wrapped-${periodId}-${theme}.png`);
+}
+
+export async function copyCardPngToClipboard(
+  node: HTMLElement,
+  theme: ShareCardTheme,
+): Promise<void> {
+  if (typeof ClipboardItem === 'undefined' || !navigator.clipboard?.write) {
+    throw new Error('Clipboard image copy is not supported in this browser');
+  }
+  const blob = await renderCardToPngBlob(node, theme);
+  await navigator.clipboard.write([new ClipboardItem({ 'image/png': blob })]);
+}
+
+export function buildShareSummaryText(period: WrappedPeriodReport, anonymize: boolean): string {
+  const topProj = period.topProjects[0]
+    ? anonymize
+      ? period.topProjects[0].codename
+      : period.topProjects[0].name
+    : 'my projects';
+  const topModel = period.mostLoyalModel?.displayName ?? 'AI';
+  return [
+    `My ${period.label} AI Wrapped: "${period.archetype.title}"`,
+    `${period.activeDays} active days (${period.longestStreakDays}d streak) · ${formatCompactNumber(period.tokens.total)} tokens · ${period.cacheHitRatePercent}% cache hit rate`,
+    `Most loyal model: ${topModel} · #1 project: ${topProj}`,
+    `Generated locally with npx ai-code-wrapped`,
+  ].join('\n');
 }
 
 export function exportCardAsSvg(

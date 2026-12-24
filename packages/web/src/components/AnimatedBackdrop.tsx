@@ -1,5 +1,4 @@
 import { useEffect, useRef } from 'react';
-import { motion } from 'framer-motion';
 
 export type UiThemeMode = 'dark' | 'light';
 
@@ -17,23 +16,42 @@ interface AnimatedBackdropProps {
   palette: BackdropPalette;
   mode: UiThemeMode;
   reducedMotion: boolean;
+  slideIndex?: number;
 }
 
-interface Spark {
-  x: number;
-  y: number;
-  vx: number;
-  vy: number;
-  r: number;
-  alpha: number;
+function parseRgb(rgbStr: string): [number, number, number] {
+  const parts = rgbStr.split(',').map((s) => Number(s.trim()));
+  return [parts[0] || 52, parts[1] || 211, parts[2] || 153];
 }
 
 /**
- * Layered Aurora Mesh + 3 Slow-Drifting Luminous Orbs + Pointer-Reactive Ambient Particle Grid.
- * Cleanly adapts to Dark & Warm Editorial Daylight Light mode, and respects Reduced Motion.
+ * Topographic Telemetry Field — a persistent, living contour-line terrain
+ * with architectural survey ticks (+) and pointer-reactive elevation ripples.
+ * Smoothly morphs color and contour phase across slides; respects reducedMotion.
  */
-export function AnimatedBackdrop({ palette, mode, reducedMotion }: AnimatedBackdropProps) {
+export function AnimatedBackdrop({
+  palette,
+  mode,
+  reducedMotion,
+  slideIndex = 0,
+}: AnimatedBackdropProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
+  const targetRgbRef = useRef<[number, number, number]>(
+    parseRgb(mode === 'dark' ? palette.particleRgbDark : palette.particleRgbLight),
+  );
+  const targetPhaseRef = useRef(slideIndex * 0.55);
+  const modeRef = useRef<UiThemeMode>(mode);
+
+  useEffect(() => {
+    targetRgbRef.current = parseRgb(
+      mode === 'dark' ? palette.particleRgbDark : palette.particleRgbLight,
+    );
+    modeRef.current = mode;
+  }, [mode, palette.particleRgbDark, palette.particleRgbLight]);
+
+  useEffect(() => {
+    targetPhaseRef.current = slideIndex * 0.55;
+  }, [slideIndex]);
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -44,7 +62,14 @@ export function AnimatedBackdrop({ palette, mode, reducedMotion }: AnimatedBackd
     let rafId = 0;
     let width = window.innerWidth;
     let height = window.innerHeight;
-    const pointer = { x: -9999, y: -9999 };
+
+    const currentRgb: [number, number, number] = [...targetRgbRef.current];
+    let currentPhase = targetPhaseRef.current;
+    let time = 0;
+
+    // Smoothly damped pointer for organic elevation ripples
+    const pointerTarget = { x: -9999, y: -9999, active: 0 };
+    const pointer = { x: width * 0.5, y: height * 0.5, active: 0 };
 
     const resize = () => {
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -58,80 +83,107 @@ export function AnimatedBackdrop({ palette, mode, reducedMotion }: AnimatedBackd
     };
     resize();
 
-    const sparkCount = Math.min(44, Math.max(22, Math.floor((width * height) / 36000)));
-    const sparks: Spark[] = Array.from({ length: sparkCount }, () => ({
-      x: Math.random() * width,
-      y: Math.random() * height,
-      vx: (Math.random() - 0.5) * 0.32,
-      vy: -0.12 - Math.random() * 0.25,
-      r: 1.2 + Math.random() * 2.1,
-      alpha: 0.2 + Math.random() * 0.45,
-    }));
-
     const onMove = (e: MouseEvent) => {
-      pointer.x = e.clientX;
-      pointer.y = e.clientY;
+      pointerTarget.x = e.clientX;
+      pointerTarget.y = e.clientY;
+      pointerTarget.active = 1;
     };
     const onLeave = () => {
-      pointer.x = -9999;
-      pointer.y = -9999;
+      pointerTarget.active = 0;
     };
 
     window.addEventListener('resize', resize);
     window.addEventListener('mousemove', onMove, { passive: true });
     window.addEventListener('mouseleave', onLeave);
 
-    const rgb = mode === 'dark' ? palette.particleRgbDark : palette.particleRgbLight;
-
     const drawFrame = () => {
       ctx.clearRect(0, 0, width, height);
 
-      // Subtle interactive dot grid near pointer
-      const spacing = 46;
-      const baseDotAlpha = mode === 'dark' ? 0.055 : 0.075;
-      for (let gx = spacing / 2; gx < width; gx += spacing) {
-        for (let gy = spacing / 2; gy < height; gy += spacing) {
+      // Smoothly interpolate color, slide phase, and pointer state
+      const tRgb = targetRgbRef.current;
+      currentRgb[0] += (tRgb[0] - currentRgb[0]) * 0.06;
+      currentRgb[1] += (tRgb[1] - currentRgb[1]) * 0.06;
+      currentRgb[2] += (tRgb[2] - currentRgb[2]) * 0.06;
+      currentPhase += (targetPhaseRef.current - currentPhase) * 0.05;
+
+      pointer.x += (pointerTarget.x - pointer.x) * 0.08;
+      pointer.y += (pointerTarget.y - pointer.y) * 0.08;
+      pointer.active += (pointerTarget.active - pointer.active) * 0.06;
+
+      const isDark = modeRef.current === 'dark';
+      const r = Math.round(currentRgb[0]);
+      const g = Math.round(currentRgb[1]);
+      const b = Math.round(currentRgb[2]);
+
+      // 1. Architectural survey coordinate ticks (+)
+      const tickSpacing = 136;
+      const baseTickAlpha = isDark ? 0.11 : 0.14;
+      ctx.lineWidth = 1;
+      for (let gx = tickSpacing / 2; gx < width; gx += tickSpacing) {
+        for (let gy = tickSpacing / 2; gy < height; gy += tickSpacing) {
           const dx = gx - pointer.x;
           const dy = gy - pointer.y;
           const dist = Math.hypot(dx, dy);
-          const boost = dist < 170 ? (1 - dist / 170) * 0.28 : 0;
-          if (boost > 0.01 || ((gx / spacing) | 0) % 2 === 0) {
-            ctx.fillStyle = `rgba(${rgb}, ${baseDotAlpha + boost})`;
-            ctx.beginPath();
-            ctx.arc(gx, gy, boost > 0.02 ? 1.8 : 1.0, 0, Math.PI * 2);
-            ctx.fill();
-          }
+          const boost = pointer.active > 0.02 && dist < 210 ? (1 - dist / 210) * 0.24 * pointer.active : 0;
+          const arm = boost > 0.02 ? 4.5 : 3;
+          ctx.strokeStyle = `rgba(${r}, ${g}, ${b}, ${baseTickAlpha + boost})`;
+          ctx.beginPath();
+          ctx.moveTo(gx - arm, gy);
+          ctx.lineTo(gx + arm, gy);
+          ctx.moveTo(gx, gy - arm);
+          ctx.lineTo(gx, gy + arm);
+          ctx.stroke();
         }
       }
 
-      // Floating luminous ambient sparks
-      for (const s of sparks) {
-        if (!reducedMotion) {
-          s.x += s.vx;
-          s.y += s.vy;
-          // Gentle pointer repulsion/swirl
-          const dx = s.x - pointer.x;
-          const dy = s.y - pointer.y;
-          const dist = Math.hypot(dx, dy);
-          if (dist > 1 && dist < 130) {
-            s.x += (dx / dist) * 0.65;
-            s.y += (dy / dist) * 0.65;
-          }
-          if (s.y < -12) {
-            s.y = height + 12;
-            s.x = Math.random() * width;
-          }
-          if (s.x < -12) s.x = width + 12;
-          if (s.x > width + 12) s.x = -12;
-        }
+      // 2. Living Topographic Contour Ribbons (11 isolines)
+      const lines = 11;
+      const stepX = Math.max(18, Math.floor(width / 54));
 
-        ctx.fillStyle = `rgba(${rgb}, ${mode === 'dark' ? s.alpha : s.alpha * 0.7})`;
+      for (let i = 0; i < lines; i++) {
+        const norm = i / (lines - 1);
+        const baseY = height * (0.1 + norm * 0.82);
+        const isMajorRidge = i % 3 === 0;
+        const alpha = isDark
+          ? isMajorRidge
+            ? 0.28
+            : 0.14
+          : isMajorRidge
+            ? 0.26
+            : 0.13;
+
+        ctx.strokeStyle = `rgba(${r}, ${g}, ${b}, ${alpha})`;
+        ctx.lineWidth = isMajorRidge ? 1.35 : 0.9;
         ctx.beginPath();
-        ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
-        ctx.fill();
+
+        for (let x = -stepX; x <= width + stepX; x += stepX) {
+          const nx = x / Math.max(width, 1);
+          // Multi-octave elevation field
+          const wave1 = Math.sin(nx * 5.2 + time * 0.42 + i * 0.48 + currentPhase) * 28;
+          const wave2 = Math.cos(nx * 9.6 - time * 0.28 + i * 0.72 - currentPhase * 0.7) * 14;
+          const wave3 = Math.sin(nx * 2.4 + time * 0.18 - i * 0.3) * 18;
+          let y = baseY + wave1 + wave2 + wave3;
+
+          // Pointer-reactive localized elevation ripple
+          if (pointer.active > 0.01) {
+            const dx = x - pointer.x;
+            const dy = y - pointer.y;
+            const dist = Math.hypot(dx, dy);
+            if (dist < 240) {
+              const falloff = Math.pow(1 - dist / 240, 2);
+              const ripple = Math.sin(dist * 0.032 - time * 2.1) * 18 * falloff * pointer.active;
+              y += ripple - 14 * falloff * pointer.active;
+            }
+          }
+
+          if (x === -stepX) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
+        }
+        ctx.stroke();
       }
 
       if (!reducedMotion) {
+        time += 0.0085;
         rafId = requestAnimationFrame(drawFrame);
       }
     };
@@ -144,55 +196,21 @@ export function AnimatedBackdrop({ palette, mode, reducedMotion }: AnimatedBackd
       window.removeEventListener('mousemove', onMove);
       window.removeEventListener('mouseleave', onLeave);
     };
-  }, [mode, palette.particleRgbDark, palette.particleRgbLight, reducedMotion]);
-
-  const orbOpacity = mode === 'dark' ? 0.34 : 0.28;
+  }, [reducedMotion]);
 
   return (
-    <div className="pointer-events-none fixed inset-0 -z-20 overflow-hidden transition-colors duration-500">
-      {/* Base per-slide radial mesh */}
+    <div
+      aria-hidden="true"
+      className="pointer-events-none fixed inset-0 z-0 overflow-hidden transition-colors duration-500"
+    >
+      {/* Subtle per-slide radial atmospheric wash */}
       <div
         className="absolute inset-0 transition-all duration-700"
         style={{ background: mode === 'dark' ? palette.darkGradient : palette.lightGradient }}
       />
 
-      {/* Floating Aurora Orbs */}
-      <motion.div
-        animate={
-          reducedMotion
-            ? undefined
-            : { x: [0, 70, -40, 0], y: [0, -45, 50, 0], scale: [1, 1.14, 0.94, 1] }
-        }
-        transition={{ duration: 16, repeat: Infinity, ease: 'easeInOut' }}
-        className="absolute -top-36 left-[12%] h-[420px] w-[420px] rounded-full blur-[125px]"
-        style={{ background: palette.orb1, opacity: orbOpacity }}
-      />
-      <motion.div
-        animate={
-          reducedMotion
-            ? undefined
-            : { x: [0, -65, 55, 0], y: [0, 55, -35, 0], scale: [1, 0.92, 1.16, 1] }
-        }
-        transition={{ duration: 20, repeat: Infinity, ease: 'easeInOut' }}
-        className="absolute top-[28%] right-[6%] h-[390px] w-[390px] rounded-full blur-[130px]"
-        style={{ background: palette.orb2, opacity: orbOpacity * 0.9 }}
-      />
-      <motion.div
-        animate={
-          reducedMotion
-            ? undefined
-            : { x: [0, 45, -55, 0], y: [0, -35, 30, 0], scale: [1, 1.1, 0.95, 1] }
-        }
-        transition={{ duration: 18, repeat: Infinity, ease: 'easeInOut' }}
-        className="absolute -bottom-32 left-[35%] h-[360px] w-[460px] rounded-full blur-[135px]"
-        style={{ background: palette.orb3, opacity: orbOpacity * 0.85 }}
-      />
-
-      {/* Interactive Dot-Grid + Floating Sparks Canvas */}
+      {/* Persistent Topographic Telemetry Field Canvas */}
       <canvas ref={canvasRef} className="absolute inset-0 h-full w-full" />
-
-      {/* Subtle tactile grain */}
-      <div className="grain-overlay absolute inset-0" />
     </div>
   );
 }

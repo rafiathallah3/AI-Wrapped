@@ -10,16 +10,18 @@
     --text-primary: #f8fafc;
     --text-secondary: #cbd5e1;
     --text-muted: #94a3b8;
-    --surface-card: rgba(255, 255, 255, 0.048);
-    --surface-card-strong: rgba(12, 15, 28, 0.72);
+    --accent-primary: #34d399;
+    --accent-primary-ink: #04130d;
+    --surface-card: rgba(14, 18, 32, 0.72);
+    --surface-card-strong: rgba(14, 18, 32, 0.88);
     --surface-pill: rgba(255, 255, 255, 0.075);
-    --surface-hud: rgba(8, 10, 20, 0.62);
-    --surface-inset: rgba(0, 0, 0, 0.35);
-    --border-subtle: rgba(255, 255, 255, 0.12);
+    --surface-hud: rgba(10, 13, 24, 0.78);
+    --surface-inset: rgba(0, 0, 0, 0.34);
+    --border-subtle: rgba(255, 255, 255, 0.11);
     --border-strong: rgba(255, 255, 255, 0.22);
     --track-bg: rgba(255, 255, 255, 0.12);
-    --shadow-card: 0 20px 60px rgba(0, 0, 0, 0.45);
-    --tooltip-bg: rgba(10, 14, 28, 0.94);
+    --focus-ring: #34d399;
+    --tooltip-bg: rgba(10, 14, 28, 0.96);
     --tooltip-text: #f8fafc;
   }
 
@@ -27,24 +29,25 @@
     /* Warm Editorial Daylight Theme Tokens */
     --bg-canvas: #f7f5ef;
     --text-primary: #141418;
-    --text-secondary: #3f3f46;
-    --text-muted: #666670;
-    --surface-card: rgba(255, 255, 255, 0.78);
-    --surface-card-strong: rgba(255, 255, 255, 0.92);
+    --text-secondary: #37373f;
+    --text-muted: #585862;
+    --accent-primary: #047857;
+    --accent-primary-ink: #f7f5ef;
+    --surface-card: rgba(255, 255, 255, 0.86);
+    --surface-card-strong: rgba(255, 255, 255, 0.96);
     --surface-pill: rgba(20, 20, 24, 0.065);
-    --surface-hud: rgba(247, 245, 239, 0.82);
+    --surface-hud: rgba(247, 245, 239, 0.88);
     --surface-inset: rgba(20, 20, 24, 0.055);
-    --border-subtle: rgba(20, 20, 24, 0.12);
-    --border-strong: rgba(20, 20, 24, 0.24);
-    --track-bg: rgba(20, 20, 24, 0.11);
-    --shadow-card: 0 18px 48px rgba(20, 20, 24, 0.08);
-    --tooltip-bg: rgba(20, 20, 24, 0.94);
+    --border-subtle: rgba(20, 20, 24, 0.13);
+    --border-strong: rgba(20, 20, 24, 0.26);
+    --track-bg: rgba(20, 20, 24, 0.12);
+    --focus-ring: #047857;
+    --tooltip-bg: rgba(20, 20, 24, 0.96);
     --tooltip-text: #f7f5ef;
   }
 
   html,
-  body,
-  #root {
+  body {
     height: 100%;
     margin: 0;
     padding: 0;
@@ -54,14 +57,31 @@
     overflow-x: hidden;
     transition: background-color 0.35s ease, color 0.35s ease;
   }
+
+  #root {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    background: transparent;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 2px;
+  }
 }
 
 .aw-card {
   background: var(--surface-card);
   border: 1px solid var(--border-subtle);
-  box-shadow: var(--shadow-card);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
 }
 
 .aw-inset {

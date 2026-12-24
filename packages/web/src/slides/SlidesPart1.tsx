@@ -518,11 +518,16 @@ export function Slide07ModelEra({ period, mode, reducedMotion }: SlideProps) {
               const srcEntries = Object.entries(m.bySource).sort((a, b) => b[1] - a[1]);
               const isHot = hoveredMonth === idx;
               return (
-                <div
+                <button
                   key={m.month}
+                  type="button"
+                  aria-label={`${m.label}: ${formatCompactNumber(m.totalTokens)} tokens`}
                   onMouseEnter={() => setHoveredMonth(idx)}
                   onMouseLeave={() => setHoveredMonth(null)}
-                  className="flex h-full flex-1 cursor-pointer flex-col items-center justify-end gap-2"
+                  onFocus={() => setHoveredMonth(idx)}
+                  onBlur={() => setHoveredMonth(null)}
+                  onClick={() => setHoveredMonth(hoveredMonth === idx ? null : idx)}
+                  className="flex h-full flex-1 cursor-pointer flex-col items-center justify-end gap-2 border-0 bg-transparent p-0"
                 >
                   <motion.div
                     initial={{ height: 0 }}
@@ -545,7 +550,7 @@ export function Slide07ModelEra({ period, mode, reducedMotion }: SlideProps) {
                   <span className={`text-[11px] font-semibold ${isHot ? 'aw-text' : 'aw-text-muted'}`}>
                     {m.label}
                   </span>
-                </div>
+                </button>
               );
             })}
           </div>

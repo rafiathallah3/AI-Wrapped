@@ -1,32 +1,41 @@
 import type { ReactNode } from 'react';
 import { motion } from 'framer-motion';
-import { AnimatedBackdrop, type BackdropPalette, type UiThemeMode } from './AnimatedBackdrop';
+import type { BackdropPalette, UiThemeMode } from './AnimatedBackdrop';
 
 export interface SlideShellProps {
   eyebrow: string;
-  palette: BackdropPalette;
+  palette?: BackdropPalette;
   mode: UiThemeMode;
   reducedMotion: boolean;
+  align?: 'center' | 'left';
   children: ReactNode;
 }
 
-export function SlideShell({ eyebrow, palette, mode, reducedMotion, children }: SlideShellProps) {
-  return (
-    <div className="relative flex h-full w-full flex-col items-center justify-center overflow-y-auto px-5 pt-24 pb-20 sm:px-10">
-      <AnimatedBackdrop palette={palette} mode={mode} reducedMotion={reducedMotion} />
+export function SlideShell({
+  eyebrow,
+  reducedMotion,
+  align = 'center',
+  children,
+}: SlideShellProps) {
+  const isLeft = align === 'left';
 
+  return (
+    <div className="relative flex h-full w-full flex-col overflow-y-auto px-5 pt-20 pb-20 sm:px-10 sm:pt-24">
+      {/* my-auto centers short slides without clipping tall slides when scrolling 25/12/2026 00:38 */}
       <motion.div
-        initial={reducedMotion ? { opacity: 0 } : { opacity: 0, y: 24, scale: 0.985 }}
+        initial={reducedMotion ? { opacity: 0 } : { opacity: 0, y: 20, scale: 0.99 }}
         animate={{ opacity: 1, y: 0, scale: 1 }}
-        exit={reducedMotion ? { opacity: 0 } : { opacity: 0, y: -18, scale: 0.985 }}
-        transition={{ duration: reducedMotion ? 0.15 : 0.42, ease: [0.22, 1, 0.36, 1] }}
-        className="mx-auto flex w-full max-w-4xl flex-col items-center text-center"
+        exit={reducedMotion ? { opacity: 0 } : { opacity: 0, y: -14, scale: 0.99 }}
+        transition={{ duration: reducedMotion ? 0.14 : 0.38, ease: [0.22, 1, 0.36, 1] }}
+        className={`mx-auto my-auto flex w-full max-w-4xl flex-col ${
+          isLeft ? 'items-start text-left' : 'items-center text-center'
+        }`}
       >
         <motion.span
-          initial={reducedMotion ? undefined : { opacity: 0, y: -8 }}
+          initial={reducedMotion ? undefined : { opacity: 0, y: -6 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.08, duration: 0.35 }}
-          className="aw-pill aw-text-secondary mb-4 inline-flex items-center gap-2 rounded-full px-3.5 py-1 text-[11px] font-bold tracking-[0.22em] uppercase"
+          transition={{ delay: 0.06, duration: 0.3 }}
+          className="aw-pill aw-text-secondary mb-4 inline-flex items-center gap-2 rounded-full px-3.5 py-1 text-[11px] font-bold tracking-[0.18em] uppercase"
         >
           {eyebrow}
         </motion.span>

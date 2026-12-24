@@ -146,3 +146,22 @@ export const SLIDE_PALETTES: Record<string, BackdropPalette> = {
     particleRgbLight: '2, 132, 199',
   },
 };
+
+export const SLIDE_PALETTE_KEYS = [
+  'intro',
+  'tokens',
+  'cache',
+  'heatmap',
+  'projects',
+  'languages',
+  'era',
+  'tools',
+  'rhythm',
+  'depth',
+  'tone',
+  'catchphrases',
+  'spiral',
+  'hall',
+  'archetype',
+  'share',
+] as const;
