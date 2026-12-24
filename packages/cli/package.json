@@ -7,7 +7,7 @@
   "homepage": "https://github.com/rafiathallah3/AI-Wrapped#readme",
   "repository": {
     "type": "git",
-    "url": "https://github.com/rafiathallah3/AI-Wrapped.git"
+    "url": "git+https://github.com/rafiathallah3/AI-Wrapped.git"
   },
   "bugs": {
     "url": "https://github.com/rafiathallah3/AI-Wrapped/issues"
@@ -26,7 +26,7 @@
   ],
   "type": "module",
   "bin": {
-    "ai-code-wrapped": "./dist/index.js"
+    "ai-code-wrapped": "dist/index.js"
   },
   "files": [
     "dist",
