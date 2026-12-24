@@ -1,0 +1,153 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-display: "Space Grotesk", "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    --font-mono: "JetBrains Mono", "Fira Code", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+    /* Default Dark Theme Tokens (Neo-Spotify Kinetic Dark) */
+    --bg-canvas: #07080f;
+    --text-primary: #f8fafc;
+    --text-secondary: #cbd5e1;
+    --text-muted: #94a3b8;
+    --surface-card: rgba(255, 255, 255, 0.048);
+    --surface-card-strong: rgba(12, 15, 28, 0.72);
+    --surface-pill: rgba(255, 255, 255, 0.075);
+    --surface-hud: rgba(8, 10, 20, 0.62);
+    --surface-inset: rgba(0, 0, 0, 0.35);
+    --border-subtle: rgba(255, 255, 255, 0.12);
+    --border-strong: rgba(255, 255, 255, 0.22);
+    --track-bg: rgba(255, 255, 255, 0.12);
+    --shadow-card: 0 20px 60px rgba(0, 0, 0, 0.45);
+    --tooltip-bg: rgba(10, 14, 28, 0.94);
+    --tooltip-text: #f8fafc;
+  }
+
+  [data-theme="light"] {
+    /* Warm Editorial Daylight Theme Tokens */
+    --bg-canvas: #f7f5ef;
+    --text-primary: #141418;
+    --text-secondary: #3f3f46;
+    --text-muted: #666670;
+    --surface-card: rgba(255, 255, 255, 0.78);
+    --surface-card-strong: rgba(255, 255, 255, 0.92);
+    --surface-pill: rgba(20, 20, 24, 0.065);
+    --surface-hud: rgba(247, 245, 239, 0.82);
+    --surface-inset: rgba(20, 20, 24, 0.055);
+    --border-subtle: rgba(20, 20, 24, 0.12);
+    --border-strong: rgba(20, 20, 24, 0.24);
+    --track-bg: rgba(20, 20, 24, 0.11);
+    --shadow-card: 0 18px 48px rgba(20, 20, 24, 0.08);
+    --tooltip-bg: rgba(20, 20, 24, 0.94);
+    --tooltip-text: #f7f5ef;
+  }
+
+  html,
+  body,
+  #root {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    font-family: var(--font-display);
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    overflow-x: hidden;
+    transition: background-color 0.35s ease, color 0.35s ease;
+  }
+}
+
+.aw-card {
+  background: var(--surface-card);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-card);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+.aw-inset {
+  background: var(--surface-inset);
+  border: 1px solid var(--border-subtle);
+}
+
+.aw-pill {
+  background: var(--surface-pill);
+  border: 1px solid var(--border-subtle);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.aw-hud {
+  background: var(--surface-hud);
+  border: 1px solid var(--border-subtle);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+.aw-track {
+  background: var(--track-bg);
+}
+
+.aw-text {
+  color: var(--text-primary);
+}
+
+.aw-text-secondary {
+  color: var(--text-secondary);
+}
+
+.aw-text-muted {
+  color: var(--text-muted);
+}
+
+.font-mono-tabular {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Subtle film grain overlay */
+.grain-overlay {
+  background-image: radial-gradient(rgba(128, 128, 140, 0.075) 1px, transparent 0);
+  background-size: 22px 22px;
+}
+
+/* Retro Terminal CRT scanlines for the CRT share card theme */
+.crt-scanlines {
+  background-image: repeating-linear-gradient(
+    0deg,
+    rgba(0, 255, 136, 0.05) 0px,
+    rgba(0, 255, 136, 0.05) 1px,
+    transparent 1px,
+    transparent 3px
+  );
+}
+
+/* Equalizer bar pulse for active Web Audio synth */
+@keyframes eqPulse {
+  0%, 100% {
+    transform: scaleY(0.28);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+.eq-bar {
+  transform-origin: bottom;
+  animation: eqPulse 0.9s ease-in-out infinite;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(128, 128, 140, 0.28);
+  border-radius: 9999px;
+}

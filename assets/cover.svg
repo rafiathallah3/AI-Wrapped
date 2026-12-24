@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="400" viewBox="0 0 1280 400" fill="none">
+  <defs>
+    <pattern id="dots" width="28" height="28" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.15" fill="#94A3B8" fill-opacity="0.16" />
+    </pattern>
+    <linearGradient id="logoRing" x1="184" y1="128" x2="292" y2="236" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#34D399" />
+      <stop offset="55%" stop-color="#38BDF8" />
+      <stop offset="100%" stop-color="#A78BFA" />
+    </linearGradient>
+    <radialGradient id="glowLeft" cx="22%" cy="30%" r="42%">
+      <stop offset="0%" stop-color="#34D399" stop-opacity="0.16" />
+      <stop offset="100%" stop-color="#34D399" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="glowRight" cx="84%" cy="76%" r="44%">
+      <stop offset="0%" stop-color="#A78BFA" stop-opacity="0.16" />
+      <stop offset="100%" stop-color="#A78BFA" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+
+  <!-- Canvas -->
+  <rect width="1280" height="400" rx="24" fill="#080A12" />
+  <rect width="1280" height="400" rx="24" fill="url(#dots)" />
+  <rect width="1280" height="400" rx="24" fill="url(#glowLeft)" />
+  <rect width="1280" height="400" rx="24" fill="url(#glowRight)" />
+  <rect x="1" y="1" width="1278" height="398" rx="23" stroke="#1E253D" stroke-width="2" />
+
+  <!-- Matching minimalist SVG Logo Mark -->
+  <rect x="164" y="114" width="148" height="148" rx="34" fill="#0D101D" stroke="#263050" stroke-width="2" />
+  <path
+    d="M 238 142 A 46 46 0 1 1 192 188"
+    stroke="url(#logoRing)"
+    stroke-width="11"
+    stroke-linecap="round"
+  />
+  <path
+    d="M 227 169 L 251 188 L 227 207"
+    stroke="#F8FAFC"
+    stroke-width="10"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+  <circle cx="205" cy="155" r="6" fill="#34D399" />
+
+  <!-- Clean Wordmark + Subtitle -->
+  <text
+    x="352"
+    y="184"
+    fill="#F8FAFC"
+    font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif"
+    font-size="76"
+    font-weight="800"
+    letter-spacing="-2"
+  >ai-wrapped</text>
+
+  <text
+    x="356"
+    y="228"
+    fill="#94A3B8"
+    font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif"
+    font-size="23"
+    font-weight="500"
+  >Local-first replay for your AI coding history</text>
+
+  <!-- Crisp CLI pill + agent strip -->
+  <rect x="356" y="256" width="218" height="40" rx="10" fill="#101526" stroke="#263050" stroke-width="1.5" />
+  <text
+    x="376"
+    y="282"
+    fill="#34D399"
+    font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace"
+    font-size="16"
+    font-weight="700"
+  >$ npx ai-wrapped</text>
+
+  <text
+    x="596"
+    y="282"
+    fill="#64748B"
+    font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace"
+    font-size="14"
+  >Antigravity · Claude Code · Codex · Gemini CLI · OpenCode</text>
+</svg>

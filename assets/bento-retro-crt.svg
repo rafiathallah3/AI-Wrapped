@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675">
+  <defs>
+    <pattern id="scanlines" width="4" height="4" patternUnits="userSpaceOnUse">
+      <rect width="4" height="1" fill="#10B981" fill-opacity="0.08" />
+    </pattern>
+  </defs>
+  <rect width="1200" height="675" rx="30" fill="#040B07" />
+  <rect width="1200" height="675" rx="30" fill="url(#scanlines)" />
+  <rect x="20" y="20" width="1160" height="635" rx="22" fill="none" stroke="#10B981" stroke-width="2" />
+
+  <text x="64" y="84" fill="#34D399" font-family="ui-monospace, Menlo, monospace" font-size="16" font-weight="800" letter-spacing="3">&gt; AI_WRAPPED // 2026_RETRO_CRT</text>
+  <text x="64" y="138" fill="#6EE7B7" font-family="ui-monospace, Menlo, monospace" font-size="40" font-weight="900">THE PROMPT-CACHE ALCHEMIST</text>
+  <text x="64" y="172" fill="#10B981" font-family="ui-monospace, Menlo, monospace" font-size="18">94% cache hit rate — your context window owes you rent.</text>
+
+  <rect x="64" y="206" width="340" height="154" rx="14" fill="#07180F" stroke="#10B981" stroke-opacity="0.55" />
+  <text x="88" y="242" fill="#10B981" font-family="ui-monospace, Menlo, monospace" font-size="13" font-weight="700">[TOTAL_TOKENS]</text>
+  <text x="88" y="298" fill="#6EE7B7" font-family="ui-monospace, Menlo, monospace" font-size="46" font-weight="900">539.7M</text>
+  <text x="88" y="334" fill="#34D399" font-family="ui-monospace, Menlo, monospace" font-size="13">est: $155 · saved: 1,734h typing</text>
+
+  <rect x="428" y="206" width="340" height="154" rx="14" fill="#07180F" stroke="#10B981" stroke-opacity="0.55" />
+  <text x="452" y="242" fill="#10B981" font-family="ui-monospace, Menlo, monospace" font-size="13" font-weight="700">[CACHE_HIT_RATE]</text>
+  <text x="452" y="298" fill="#FBBF24" font-family="ui-monospace, Menlo, monospace" font-size="46" font-weight="900">94.0%</text>
+  <text x="452" y="334" fill="#34D399" font-family="ui-monospace, Menlo, monospace" font-size="13">saved: ~$565 via prompt cache</text>
+
+  <rect x="792" y="206" width="344" height="154" rx="14" fill="#07180F" stroke="#10B981" stroke-opacity="0.55" />
+  <text x="816" y="242" fill="#10B981" font-family="ui-monospace, Menlo, monospace" font-size="13" font-weight="700">[TOP_PROJECT // 29]</text>
+  <text x="816" y="296" fill="#6EE7B7" font-family="ui-monospace, Menlo, monospace" font-size="32" font-weight="900">rps-showdown</text>
+  <text x="816" y="334" fill="#34D399" font-family="ui-monospace, Menlo, monospace" font-size="13">next: VoiceCover, hypr · TS 24%</text>
+
+  <rect x="64" y="384" width="340" height="154" rx="14" fill="#07180F" stroke="#10B981" stroke-opacity="0.55" />
+  <text x="88" y="420" fill="#10B981" font-family="ui-monospace, Menlo, monospace" font-size="13" font-weight="700">[LOYAL_MODEL]</text>
+  <text x="88" y="472" fill="#6EE7B7" font-family="ui-monospace, Menlo, monospace" font-size="25" font-weight="900">Gemini Neon (High)</text>
+  <text x="88" y="508" fill="#34D399" font-family="ui-monospace, Menlo, monospace" font-size="13">share: 43.8% · tools: 7,831</text>
+
+  <rect x="428" y="384" width="340" height="154" rx="14" fill="#07180F" stroke="#10B981" stroke-opacity="0.55" />
+  <text x="452" y="420" fill="#10B981" font-family="ui-monospace, Menlo, monospace" font-size="13" font-weight="700">[POLITENESS]</text>
+  <text x="452" y="474" fill="#6EE7B7" font-family="ui-monospace, Menlo, monospace" font-size="44" font-weight="900">87/100</text>
+  <text x="452" y="508" fill="#34D399" font-family="ui-monospace, Menlo, monospace" font-size="13">"thanks bro" x104 · "Yes please"</text>
+
+  <rect x="792" y="384" width="344" height="154" rx="14" fill="#07180F" stroke="#10B981" stroke-opacity="0.55" />
+  <text x="816" y="420" fill="#10B981" font-family="ui-monospace, Menlo, monospace" font-size="13" font-weight="700">[CHRONOTYPE]</text>
+  <text x="816" y="470" fill="#FBBF24" font-family="ui-monospace, Menlo, monospace" font-size="24" font-weight="900">Golden Hour Hacker</text>
+  <text x="816" y="508" fill="#34D399" font-family="ui-monospace, Menlo, monospace" font-size="13">peak: 5 PM · weekend: 41.5%</text>
+
+  <text x="64" y="601" fill="#34D399" font-family="ui-monospace, Menlo, monospace" font-size="15">$ npx ai-wrapped --local --zero-uploads</text>
+  <text x="1136" y="601" text-anchor="end" fill="#10B981" font-family="ui-monospace, Menlo, monospace" font-size="15">82 sessions + 21 subagents [OK]</text>
+</svg>

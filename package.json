@@ -1,0 +1,31 @@
+{
+  "name": "ai-wrapped-monorepo",
+  "private": true,
+  "license": "MIT",
+  "author": "Rafi Athallah <https://github.com/rafiathallah3>",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/rafiathallah3/ai-wrapped.git"
+  },
+  "type": "module",
+  "workspaces": [
+    "packages/core",
+    "packages/web",
+    "packages/cli"
+  ],
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "build": "npm run build -w @ai-wrapped/core && npm run build -w @ai-wrapped/web && npm run build -w ai-wrapped",
+    "typecheck": "npm run typecheck -w @ai-wrapped/core && npm run typecheck -w @ai-wrapped/web && npm run typecheck -w ai-wrapped",
+    "test": "vitest run",
+    "dev:web": "npm run dev -w @ai-wrapped/web",
+    "demo": "node packages/cli/dist/index.js --demo"
+  },
+  "devDependencies": {
+    "@types/node": "^22.13.0",
+    "typescript": "^5.8.0",
+    "vitest": "^3.1.0"
+  }
+}

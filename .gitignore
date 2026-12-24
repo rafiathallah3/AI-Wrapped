@@ -1,0 +1,11 @@
+node_modules/
+dist/
+.DS_Store
+*.log
+.env
+.env.*
+ai-wrapped-*.html
+*-wrapped.html
+ai-wrapped-*.json
+ai-wrapped-*.png
+ai-wrapped-*.svg
