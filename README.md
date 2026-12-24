@@ -12,6 +12,7 @@
 A local-first CLI that turns your coding-agent session logs into a terminal recap and a 16-slide browser replay, similar to Spotify Wrapped or Steam Replay.
 
 <p>
+  <a href="https://www.npmjs.com/package/ai-code-wrapped"><img src="https://img.shields.io/npm/v/ai-code-wrapped?style=flat-square&color=34D399" alt="npm version" /></a>
   <a href="./LICENSE"><img src="https://img.shields.io/badge/license-MIT-38BDF8?style=flat-square" alt="MIT License" /></a>
   <img src="https://img.shields.io/badge/node-%3E%3D20-34D399?style=flat-square" alt="Node 20+" />
   <img src="https://img.shields.io/badge/agents-5_supported-A78BFA?style=flat-square" alt="5 Agents Supported" />
