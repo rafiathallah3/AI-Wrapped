@@ -4,6 +4,7 @@ export * from './adapters/index.js';
 export * from './analytics/pricing.js';
 export * from './analytics/languages.js';
 export * from './analytics/tone.js';
+export * from './analytics/titles.js';
 export * from './analytics/engine.js';
 export * from './ai/enhancer.js';
 export * from './demo/generator.js';

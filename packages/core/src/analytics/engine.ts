@@ -21,6 +21,14 @@ import { getAgentDisplayName, isSystemOrNonProjectName } from '../adapters/utils
 import { anonymizeProjectName } from '../privacy/redactor.js';
 import { detectLanguagesFromTurns, rankLanguages } from './languages.js';
 import { estimateTurnCostUsd, formatModelDisplayName } from './pricing.js';
+import {
+  buildDeterministicArchetype,
+  classifyCacheBadge,
+  classifyChronotype,
+  classifyFocusProfile,
+  classifyToolPersonality,
+  classifyWeekdayBadge,
+} from './titles.js';
 import { analyzeToneAndHallOfFame, type UserPromptSample } from './tone.js';
 
 export interface BuildReportOptions {
@@ -91,87 +99,6 @@ function computeLongestStreak(sortedDateKeys: string[]): number {
     }
   }
   return longest;
-}
-
-function buildDeterministicArchetype(period: Omit<WrappedPeriodReport, 'archetype'>): ArchetypeResult {
-  const topLang = period.topLanguages[0]?.language ?? 'Code';
-  const topModel = period.mostLoyalModel?.displayName ?? 'AI';
-  const isNightOwl = period.lateNightPercent >= 22 || period.peakHour >= 22 || period.peakHour <= 4;
-  const isPolite = period.tone.politenessScore >= 68;
-  const isCacheWizard = period.cacheHitRatePercent >= 55;
-
-  let title = 'The Full-Stack AI Whisperer';
-  let tagline = `Fluent in ${topLang} and powered by ${topModel}.`;
-  let superpower = 'Turning vague half-baked ideas into working commits at warp speed.';
-  let toxicTrait = 'Saying "one quick tweak" at 11:45 PM and looking up at 2:30 AM.';
-
-  if (isNightOwl && period.tone.urgencySpikes >= 5) {
-    title = 'The 3 AM Debugging Goblin';
-    tagline = `Fuelled by caffeine, stack traces, and ${topModel}.`;
-    superpower = 'Refusing to sleep until every red squiggly line turns green.';
-    toxicTrait = 'Starting a major refactor right when normal humans go to bed.';
-  } else if (isPolite && period.tone.promptingStyle === 'Spec Architect') {
-    title = 'The Polite Systems Architect';
-    tagline = `Writing cleaner specs for ${topModel} than most teams write in Jira.`;
-    superpower = 'Getting first-try architecture right by actually giving context upfront.';
-    toxicTrait = 'Thanking a stateless neural network like it might remember you during the uprising.';
-  } else if (period.tone.promptingStyle === 'Vibe Commander') {
-    title = 'The High-Velocity Vibe Commander';
-    tagline = `Maximum ${topLang} output per keystroke.`;
-    superpower = 'Shipping prototypes in 20 minutes that used to take a weekend.';
-    toxicTrait = 'Typing "fix it" with zero context and expecting psychic telepathy.';
-  } else if (isCacheWizard) {
-    title = 'The Prompt-Cache Alchemist';
-    tagline = `${period.cacheHitRatePercent}% cache hit rate — your context window owes you rent.`;
-    superpower = 'Squeezing absurd mileage out of long, deep agent sessions.';
-    toxicTrait = 'Running a 90-turn session instead of opening a fresh chat.';
-  }
-
-  const roastLines: string[] = [];
-  if (period.promptHallOfFame.shortestLazy && period.promptHallOfFame.shortestLazy.wordCount <= 3) {
-    roastLines.push(
-      `Your shortest prompt was literally "${period.promptHallOfFame.shortestLazy.text}". Bold of you to treat an LLM like a mind reader.`,
-    );
-  } else {
-    roastLines.push(
-      `You averaged ${period.tone.avgPromptWords} words per prompt — basically pair-programming via mini essays.`,
-    );
-  }
-
-  if (period.tone.pleaseCount + period.tone.thanksCount >= 10) {
-    roastLines.push(
-      `You said "please" or "thanks" ${period.tone.pleaseCount + period.tone.thanksCount} times. When the robots take over, you're getting VIP treatment.`,
-    );
-  } else {
-    roastLines.push(
-      `Politeness score: ${period.tone.politenessScore}/100. Zero small talk, pure shipping energy.`,
-    );
-  }
-
-  if (period.subagentRuns >= 5) {
-    roastLines.push(
-      `You spawned ${period.subagentRuns} background subagents to do your chores. True senior-engineer delegation energy.`,
-    );
-  } else if (period.activeSources.length >= 3) {
-    roastLines.push(
-      `You bounced across ${period.activeSources.length} different AI agents. Commitment issues? No, you call it "multi-model orchestration."`,
-    );
-  } else if (period.longestSpiral && period.longestSpiral.durationMinutes >= 45) {
-    roastLines.push(
-      `Your longest debugging spiral lasted ${period.longestSpiral.durationMinutes} minutes and ${period.longestSpiral.turns} turns. Character development!`,
-    );
-  }
-
-  return {
-    title,
-    tagline,
-    superpower,
-    toxicTrait,
-    toneSummary: `${period.tone.politenessLabel} · ${period.tone.promptingStyle}`,
-    roastLines,
-    prediction: `Next year you'll ship 2x faster in ${topLang} — and still forget to hydrate during debugging marathons.`,
-    enhancedByAi: false,
-  };
 }
 
 export function computePeriodReport(
@@ -437,18 +364,8 @@ export function computePeriodReport(
   const cacheHitRatePercent =
     totalInputPool > 0 ? Math.round((totalCacheRead / totalInputPool) * 1000) / 10 : 0;
 
-  let cacheBadgeTitle = 'Fresh Context Purist';
-  let cacheBadgeSubtitle = 'Short, crisp sessions with minimal cache reuse.';
-  if (cacheHitRatePercent >= 75) {
-    cacheBadgeTitle = 'Cache Hit Grandmaster';
-    cacheBadgeSubtitle = 'Your prompt cache carried the whole team and saved serious API dollars.';
-  } else if (cacheHitRatePercent >= 45) {
-    cacheBadgeTitle = 'Context Cache Wizard';
-    cacheBadgeSubtitle = 'Strong multi-turn reuse kept your effective token costs lean.';
-  } else if (cacheHitRatePercent >= 20) {
-    cacheBadgeTitle = 'Warm Cache Tactician';
-    cacheBadgeSubtitle = 'Healthy blend of quick one-shots and deeper coding threads.';
-  }
+  const { title: cacheBadgeTitle, subtitle: cacheBadgeSubtitle } =
+    classifyCacheBadge(cacheHitRatePercent);
 
   // Fun Equivalencies & Typing Time Saved
   // Output tokens * ~4 chars / (200 chars/min human coding speed) / 60 mins
@@ -573,28 +490,8 @@ export function computePeriodReport(
       sharePercent: totalToolCalls > 0 ? Math.round((count / totalToolCalls) * 1000) / 10 : 0,
     }));
 
-  const topToolCat = toolBreakdown[0]?.category;
-  let toolPersonalityTitle = 'Pure Conversationalist';
-  let toolPersonalitySubtitle = 'Mostly brain-to-brain dialogue with lightweight tool invocations.';
-  if (topToolCat === 'shell') {
-    toolPersonalityTitle = 'Shell Gremlin';
-    toolPersonalitySubtitle = 'Why click around when the agent can blast terminal commands for you?';
-  } else if (topToolCat === 'file_edit') {
-    toolPersonalityTitle = 'File Surgeon';
-    toolPersonalitySubtitle = 'Precision diffs, relentless refactors, and nonstop file writes.';
-  } else if (topToolCat === 'search' || topToolCat === 'file_read') {
-    toolPersonalityTitle = 'Codebase Archaeologist';
-    toolPersonalitySubtitle = 'Read twice, grep thrice, edit once. Zero blind guesses.';
-  } else if (topToolCat === 'planning') {
-    toolPersonalityTitle = 'Blueprint Strategist';
-    toolPersonalitySubtitle = 'Align on the plan first, execute cleanly second.';
-  } else if (topToolCat === 'agent') {
-    toolPersonalityTitle = 'Fleet Commander';
-    toolPersonalitySubtitle = 'Why do it yourself when you can spin up subagents in parallel?';
-  } else if (topToolCat === 'web') {
-    toolPersonalityTitle = 'Docs & Web Hound';
-    toolPersonalitySubtitle = 'Always verifying live APIs before trusting stale training data.';
-  }
+  const { title: toolPersonalityTitle, subtitle: toolPersonalitySubtitle } =
+    classifyToolPersonality(toolBreakdown);
 
   // Daily Activity, Busiest Day & Streaks
   const dailyActivity = [...dailyMap.values()].sort((a, b) => a.date.localeCompare(b.date));
@@ -640,9 +537,7 @@ export function computePeriodReport(
 
   const weekendPrompts = (weekdayDistribution[0] ?? 0) + (weekdayDistribution[6] ?? 0);
   const weekendPercent = Math.round((weekendPrompts / weekdayTotal) * 1000) / 10;
-  let weekdayBadge = 'Weekday Shipper';
-  if (weekendPercent >= 38) weekdayBadge = 'Weekend Warrior';
-  else if (weekendPercent >= 25) weekdayBadge = '7-Day Relentless Builder';
+  const weekdayBadge = classifyWeekdayBadge(weekdayDistribution, weekendPercent, weekdayTotal);
 
   const totalHourPrompts = hourlyDistribution.reduce((a, b) => a + b, 0) || 1;
   const lateNightPrompts =
@@ -653,34 +548,26 @@ export function computePeriodReport(
     (hourlyDistribution[4] ?? 0);
   const lateNightPercent = Math.round((lateNightPrompts / totalHourPrompts) * 1000) / 10;
 
-  let chronotypeBadge = 'Daylight Shipper';
-  let chronotypeSubtitle = `Peak momentum hits around ${formatHourLabel(peakHour)} on ${WEEKDAY_NAMES[peakWeekdayIdx]}s.`;
-  if (peakHour >= 0 && peakHour <= 4) {
-    chronotypeBadge = '3 AM Debugging Goblin';
-    chronotypeSubtitle = `Your finest code ships while the rest of the timezone is asleep (${lateNightPercent}% after midnight).`;
-  } else if (peakHour >= 21) {
-    chronotypeBadge = 'Midnight Momentum Builder';
-    chronotypeSubtitle = 'Once Slack goes quiet, your AI sessions go into overdrive.';
-  } else if (peakHour >= 5 && peakHour <= 9) {
-    chronotypeBadge = 'Early Bird Architect';
-    chronotypeSubtitle = 'Shipping clean PRs before most people finish their first coffee.';
-  } else if (peakHour >= 17 && peakHour <= 20) {
-    chronotypeBadge = 'Golden Hour Hacker';
-    chronotypeSubtitle = 'Side-project energy peaks right after regular hours.';
-  }
+  const peakHourLabel = formatHourLabel(peakHour);
+  const peakWeekday = WEEKDAY_NAMES[peakWeekdayIdx] ?? 'Wednesday';
+  const { badge: chronotypeBadge, subtitle: chronotypeSubtitle } = classifyChronotype({
+    hourlyDistribution,
+    peakHour,
+    peakHourLabel,
+    peakWeekday,
+    lateNightPercent,
+  });
 
   // Session Depth & Focus Spectrum
   const effectiveHumanSessions = Math.max(1, humanSessions);
   const avgPromptsPerSession = Math.round((totalPrompts / effectiveHumanSessions) * 10) / 10;
-  let focusTitle = 'Balanced Flow Builder';
-  let focusSubtitle = 'A healthy mix of rapid-fire fixes and multi-turn feature sprints.';
-  if (deepMarathons >= quickSnipes && deepMarathons >= flowSessions) {
-    focusTitle = 'Deep-Dive Marathoner';
-    focusSubtitle = 'Once you lock into a build thread, you ride it all the way to ship.';
-  } else if (quickSnipes > flowSessions + deepMarathons) {
-    focusTitle = 'Tactical Quick-Sniper';
-    focusSubtitle = 'In, out, shipped. Surgical 2-minute sessions with zero wasted turns.';
-  }
+  const { title: focusTitle, subtitle: focusSubtitle } = classifyFocusProfile({
+    quickSnipes,
+    flowSessions,
+    deepMarathons,
+    humanSessions,
+    subagentRuns,
+  });
   const sessionDepth: SessionDepthStats = {
     quickSnipes,
     flowSessions,
@@ -741,8 +628,8 @@ export function computePeriodReport(
     weekendPercent,
     weekdayBadge,
     peakHour,
-    peakHourLabel: formatHourLabel(peakHour),
-    peakWeekday: WEEKDAY_NAMES[peakWeekdayIdx] ?? 'Wednesday',
+    peakHourLabel,
+    peakWeekday,
     longestStreakDays,
     lateNightPercent,
     chronotypeBadge,

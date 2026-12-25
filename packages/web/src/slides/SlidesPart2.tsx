@@ -2,17 +2,25 @@ import { useState } from 'react';
 import { motion } from 'framer-motion';
 import {
   AlertTriangle,
+  BookOpen,
   Bot,
   Clock,
+  Compass,
   Eye,
   EyeOff,
+  FileCode2,
   Flame,
+  Globe,
   HeartHandshake,
+  MessageSquare,
   MessageSquareQuote,
+  Plug,
+  Search,
   Sparkles,
   Terminal,
   Wrench,
 } from 'lucide-react';
+import type { ToolCategory } from '@ai-wrapped/core';
 import { SlideShell } from '../components/SlideShell';
 import { CountUp } from '../components/CountUp';
 import { ConfettiBurst } from '../components/ConfettiBurst';
@@ -24,12 +32,38 @@ import {
 } from '../utils/formatters';
 import type { SlideProps } from './SlidesPart1';
 
+function renderToolPersonalityIcon(category?: ToolCategory) {
+  switch (category) {
+    case 'shell':
+      return <Terminal className="h-7 w-7" />;
+    case 'file_edit':
+      return <FileCode2 className="h-7 w-7" />;
+    case 'file_read':
+      return <BookOpen className="h-7 w-7" />;
+    case 'search':
+      return <Search className="h-7 w-7" />;
+    case 'planning':
+      return <Compass className="h-7 w-7" />;
+    case 'mcp':
+      return <Plug className="h-7 w-7" />;
+    case 'agent':
+      return <Bot className="h-7 w-7" />;
+    case 'web':
+      return <Globe className="h-7 w-7" />;
+    case 'other':
+      return <Wrench className="h-7 w-7" />;
+    default:
+      return <MessageSquare className="h-7 w-7" />;
+  }
+}
+
 /**
  * Slide 8: Tool-Use Personality (includes Planning, MCP, Agent, etc.)
  */
 export function Slide08ToolPersonality({ period, mode, reducedMotion }: SlideProps) {
   const isLight = mode === 'light';
   const tools = period.toolBreakdown.slice(0, 7);
+  const topCategory = period.toolBreakdown[0]?.category;
 
   return (
     <SlideShell
@@ -45,11 +79,7 @@ export function Slide08ToolPersonality({ period, mode, reducedMotion }: SlidePro
             : 'border-cyan-400/30 bg-cyan-400/12 text-cyan-300'
         }`}
       >
-        {period.toolPersonalityTitle === 'Shell Gremlin' ? (
-          <Terminal className="h-7 w-7" />
-        ) : (
-          <Wrench className="h-7 w-7" />
-        )}
+        {renderToolPersonalityIcon(topCategory)}
       </div>
 
       <h2 className="aw-text text-4xl font-black tracking-tight sm:text-6xl">
