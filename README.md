@@ -62,14 +62,14 @@ Requires Node.js 20 or newer. On Node 22.5+, OpenCode's SQLite database uses bui
 
 ## Example output
 
-Sample 2026 output across Claude Code, Codex CLI, and Antigravity: 248.6M tokens, an 88.4% cache hit rate worth roughly $412 in saved input costs, 796 hours of typing equivalent, a 79/100 politeness score, 68 uses of `"looks good"`, and `"fix it"` as the shortest prompt.
+Sample 2026 output across Claude Code, Codex CLI, and Antigravity: **The Prompt-Cache Alchemist** with 248.6M tokens, an 88.4% cache hit rate worth roughly $412 in saved input costs, 148 active days (18-day streak), 796.2 hours of typing equivalent, a 79/100 politeness score, a **Midnight Pulse Coder** chronotype, and `"fix it"` as the shortest prompt.
 
 ### Shareable bento cards
 
-The final slide lets you switch between three card themes, toggle NDA project codenames, and export a 2x PNG, a vector SVG, or a self-contained offline HTML file.
+The final slide builds an asymmetric poster card with colored agent pills, a 12-week mini heatmap, and six telemetry tiles. Switch between three themes, toggle NDA project codenames, export a 2x PNG (download or copy straight to clipboard), a vector SVG, or a self-contained offline HTML file, or share directly to X, Reddit, and LinkedIn.
 
 <div align="center">
-  <img src="./assets/bento-kinetic-dark.svg" alt="Kinetic Dark bento card showing 248.6M tokens and 88.4% cache hit rate" width="96%" />
+  <img src="./assets/bento-kinetic-dark.svg" alt="Kinetic Dark bento card showing The Prompt-Cache Alchemist, 148 active days with a 12-week heatmap, 248.6M tokens, and 88.4% cache hit rate" width="96%" />
   <br />
   <sub>Kinetic Dark</sub>
 </div>
@@ -93,41 +93,11 @@ The final slide lets you switch between three card themes, toggle NDA project co
 
 ### Terminal recap
 
-Before opening the browser, the CLI prints a compact recap with project bars, language shares, a 24-hour prompt sparkline, and a one-line roast:
+Before opening the browser, the CLI prints a compact recap with project bars, language shares, a 24-hour prompt sparkline, politeness meter, and a one-line roast:
 
-```text
-   █████╗ ██╗    ██╗    ██╗██████╗  █████╗ ██████╗ ██████╗ ███████╗██████╗
-  ██╔══██╗██║    ██║    ██║██╔══██╗██╔══██╗██╔══██╗██╔══██╗██╔════╝██╔══██╗
-  ███████║██║    ██║ █╗ ██║██████╔╝███████║██████╔╝██████╔╝█████╗  ██║  ██║
-  ██╔══██║██║    ██║███╗██║██╔══██╗██╔══██║██╔═══╝ ██╔═══╝ ██╔══╝  ██║  ██║
-  ██║  ██║██║    ╚███╔███╔╝██║  ██║██║  ██║██║     ██║     ███████╗██████╔╝
-  ╚═╝  ╚═╝╚═╝     ╚══╝╚══╝ ╚═╝  ╚═╝╚═╝  ╚═╝╚═╝     ╚═╝     ╚══════╝╚═════╝
-  Local-first Spotify Wrapped for your AI coding era · 100% private
-
-╭──────────────────────────────────────────────────────────────────────────╮
-│  2026 WRAPPED  //  The Context Architect                                 │
-│  88% cache hit rate, keeping context reuse high all year.                │
-├──────────────────────────────────────────────────────────────────────────┤
-│  Tokens: 248.6M  API Value: ~$184  Cache: 88% (~$412 saved)              │
-│  Sessions: 312 (+48 subagents)  Days: 148  Projects: 19  Saved: 796.2h   │
-├──────────────────────────────────────────────────────────────────────────┤
-│  TOP PROJECTS                                                            │
-│    pulse-api              ██████░░░░░░░░░░░░ 31.4% 78.1M                 │
-│    canvas-kit             ████░░░░░░░░░░░░░░ 22.8% 56.7M                 │
-│    dotfiles               ██░░░░░░░░░░░░░░░░ 11.5% 28.6M                 │
-│                                                                          │
-│  TOP LANGUAGES                                                           │
-│    TypeScript     █████████░░░░░░░░░░░░░ 41.6%                           │
-│    Python         █████░░░░░░░░░░░░░░░░░ 24.3%                           │
-│    Rust           ████░░░░░░░░░░░░░░░░░░ 18.2%                           │
-│    Go             ██░░░░░░░░░░░░░░░░░░░░  9.4%                           │
-├──────────────────────────────────────────────────────────────────────────┤
-│  24H RHYTHM  ▅▃▁▁▁▁▁▁▁▂▃▄▅▅▄▅▆▆▅▄▅▆▇█  11 PM (Late-Night Debugger)       │
-│  POLITENESS  ███████████░░░ 79/100  · Terse & Pragmatic                  │
-├──────────────────────────────────────────────────────────────────────────┤
-│  🔥 Your shortest prompt was literally "fix it". Bold of you to trust…   │
-╰──────────────────────────────────────────────────────────────────────────╯
-```
+<div align="center">
+  <img src="./assets/terminal-recap.svg" alt="Terminal recap showing the gradient AI WRAPPED banner, The Prompt-Cache Alchemist summary, project and language bars, 24-hour sparkline, politeness meter, and a one-line roast" width="90%" />
+</div>
 
 ## Supported agents
 
@@ -143,30 +113,69 @@ Each adapter handles the quirks of its tool's log format before passing sessions
 
 ## What's inside the 16 slides
 
-The browser UI starts in Kinetic Dark and switches to Warm Editorial Daylight with `T`. Press `M` to turn on the built-in Web Audio synth (three procedural tracks that work offline inside exported HTML files), `Space` to toggle auto-advance, `←` / `→` to step through slides, or `1`–`9` and `0` to jump.
+The browser UI runs on a persistent topographic telemetry backdrop with a slim floating HUD (controls menu for Auto-Play, NDA Safe, Reduced Motion, and shortcuts). It starts in Kinetic Dark and switches to Warm Editorial Daylight with `T`. Press `M` to turn on the built-in Web Audio synth (three procedural tracks that work offline inside exported HTML files), `Space` to toggle auto-advance, `←` / `→` to step through slides, or `1`–`9` and `0` to jump.
 
 | Slide | What it shows |
 | :--- | :--- |
 | 01 Intro | Active days, human sessions, prompt count, detected agents, and delegated subagents |
 | 02 Tokens and equivalencies | Input/output/cache totals, estimated API value, typing hours saved, coffees, LoTR trilogies, and 1.44MB floppies |
-| 03 Cache and cost wizard | Prompt cache hit rate gauge and estimated dollars saved compared to uncached input pricing |
+| 03 Cache and cost wizard | Prompt cache hit rate gauge, cache tier badge, and estimated dollars saved compared to uncached input pricing |
 | 04 Year in pixels | 16-week contribution heatmap with hover tooltips and your busiest single day |
 | 05 Top projects | Ranked repositories by token share, sessions, dominant agent, and primary language |
 | 06 Top languages | Weighted by files edited or read via tool calls plus fenced code blocks |
 | 07 Agent and model era | Monthly stacked timeline of agents and models, plus your most loyal model |
-| 08 Tool-use personality | Breakdown across shell, file reads, edits, search, planning, MCP, web, and subagents |
-| 09 Coding rhythm | Interactive 24-hour prompt chart, Mon–Sun weekend share, and longest daily streak |
-| 10 Session depth | Split between quick snipes, flow sessions, and deep marathons, plus subagents delegated |
-| 11 Tone and politeness | 0–100 politeness score, `"please"` and `"thanks"` counts, urgency spikes, and prompting style |
-| 12 Catchphrases and commands | Top repeated phrases (such as `"looks good"`), top slash commands (`/plan`, `/review`, `/compact`), and language mix |
+| 08 Tool-use personality | Breakdown across shell, file reads, edits, search, planning, MCP, web, and subagents, plus a tool personality badge |
+| 09 Coding rhythm | Interactive 24-hour prompt chart, one of 12 chronotypes, Mon–Sun weekday badge, and longest daily streak |
+| 10 Session depth | Split between quick snipes, flow sessions, and deep marathons, focus profile badge, and subagents delegated |
+| 11 Tone and politeness | Multilingual 0–100 politeness score across 18 languages, `"please"` and `"thanks"` counts, urgency spikes, and prompting style |
+| 12 Catchphrases and commands | Top repeated phrases (such as `"looks good"`), top slash commands (`/plan`, `/review`, `/compact`), and 18-language prompt mix |
 | 13 Longest debugging spiral | Longest human-driven marathon session (zero-prompt subagents are excluded) |
 | 14 Prompt hall of fame | Shortest lazy prompt next to your longest spec, with a one-click blur toggle for screenshots |
-| 15 Archetype and roast | Developer archetype, superpower, toxic trait, three roast lines, and a next-year prediction |
-| 16 Share studio | Interactive bento card with 3 themes, NDA project toggle, and PNG, SVG, or single-file HTML export |
+| 15 Archetype and roast | Weighted multi-signal scoring across 20 developer archetypes, with superpower, toxic trait, three roast lines, and a next-year prediction |
+| 16 Share studio | Asymmetric bento poster with 12-week mini heatmap, 3 themes, NDA toggle, PNG download/copy, SVG/HTML export, and X/Reddit/LinkedIn sharing |
+
+<details>
+<summary>20 developer archetypes</summary>
+
+| Archetype | Trait signal |
+| :--- | :--- |
+| The 3 AM Debugging Goblin | Late-night coding mixed with urgent debugging spirals |
+| The Swarm Overlord | Delegating heavy work to autonomous subagents and parallel swarms |
+| The MCP Conductor | Heavy Model Context Protocol tooling and external agent integrations |
+| The Multi-Model Nomad | Fluidly hopping across 3+ AI coding agents and 4+ models |
+| The Slash-Command Sorcerer | Power-user addicted to `/plan`, `/compact`, `/review`, and custom slash workflows |
+| The Apologetic Token Baron | Massive token spend paired with disarming courtesy toward the machine |
+| The Polite Systems Architect | High politeness combined with detailed, PRD-level spec prompting |
+| The Weekend Launch Demon | Shipping hardest on Saturday and Sunday while everyone else rests |
+| The Iron-Streak Machine | Relentless daily coding consistency and long unbroken streaks |
+| The Polyglot Prompt-Slinger | Code-switching seamlessly across multiple human languages while prompting |
+| The Terminal Necromancer | Heavy shell command automation paired with relentless debugging |
+| The Codebase Cartographer | Methodical read-and-search explorer mapping entire repos before editing |
+| The Surgical Diff Artisan | Edit-heavy builder shipping tight, disciplined code changes with low chaos |
+| The Marathon Refactorer | Long, immersive multi-turn sessions and marathon debugging arcs |
+| The Tactical One-Shot Sniper | Ultra-short, surgical sessions that nail the answer in 1–3 prompts |
+| The Rubber-Duck Philosopher | Socratic thinker using AI to stress-test trade-offs and design decisions |
+| The No-Small-Talk Shipper | Zero pleasantries, blunt directives, pure execution speed |
+| The High-Velocity Vibe Commander | Ultra-terse prompts generating huge shipping velocity per keystroke |
+| The Prompt-Cache Alchemist | Master of long-context prompt caching and massive input savings |
+| The Full-Stack AI Whisperer | Balanced all-rounder blending shipping speed, clean context, and calm execution |
+
+</details>
+
+<details>
+<summary>12 chronotypes &amp; 18 detected prompt languages</summary>
+
+**Pattern-based chronotypes (3):** `Sleepless Daemon`, `Split-Shift Cyborg`, `Vampire Shift Regular`
+
+**Time-window chronotypes (9):** `Witching-Hour Gremlin` (1–3 AM), `Pre-Dawn Forgemaster` (4–5 AM), `Sunrise First-Committer` (6–8 AM), `Morning Standup Sprinter` (9–11 AM), `High-Noon Shipper` (12–1 PM), `Afternoon Flow Architect` (2–4 PM), `Golden Hour Hacker` (5–7 PM), `After-Hours Side-Quester` (8–9 PM), `Midnight Pulse Coder` (10 PM–12 AM)
+
+**Offline prompt language &amp; politeness detection (18):** English, Indonesian, Spanish, French, German, Portuguese, Dutch, Italian, Polish, Turkish, Vietnamese, Japanese, Korean, Chinese, Russian, Arabic, Hindi, and Thai.
+
+</details>
 
 ## Privacy
 
-- **Offline by default.** Scanning, token math, language detection, politeness scoring, and deterministic archetypes run locally with no outbound network calls. The replay server binds to `127.0.0.1` on an ephemeral port.
+- **Offline by default.** Scanning, token math, 18-language prompt detection, politeness scoring, and deterministic archetypes run locally with no outbound network calls. The replay server binds to `127.0.0.1` on an ephemeral port.
 - **Secret and path redaction.** API keys (`sk-`, `AIza`, `ghp_`, `AKIA`), JWTs, Bearer tokens, PEM private keys, `.env` secrets, email addresses, private IPs, and `/home/<user>` or `/Users/<user>` paths are scrubbed before prompts reach the UI or any optional AI digest.
 - **Digest preview before optional AI enhancement.** If you opt in to enhance your archetype and roast via local Ollama or an env key (`GEMINI_API_KEY`, `ANTHROPIC_API_KEY`, `OPENAI_API_KEY`), the CLI prints the exact byte size of the redacted ~2–4 KB digest and lets you inspect every line before sending.
 - **NDA project anonymizer.** Flip the Anonymize toggle in the UI or pass `--anonymize` on the CLI to replace repository names with deterministic codenames (`Project Cipher Studio`, `Project Prism Craft`) across every slide and export.
